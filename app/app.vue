@@ -1,6 +1,65 @@
 <template>
-  <div>
-    <NuxtRouteAnnouncer />
-    <NuxtWelcome />
-  </div>
+  <header style="background: paleturquoise;">
+    <!-- Header content -->
+    
+    <div>
+      <NuxtLink to="/profil" style="display: flex; align-items: center; gap: 0.5rem;">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWNpcmNsZS11c2VyLXJvdW5kLWljb24gbHVjaWRlLWNpcmNsZS11c2VyLXJvdW5kIj48cGF0aCBkPSJNMTggMjBhNiA2IDAgMCAwLTEyIDAiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEwIiByPSI0Ii8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTAiLz48L3N2Zz4=" alt="">
+        <span>Mon profil</span>
+      </NuxtLink>
+    </div>
+  </header>
+
+  <main style="display: flex;">
+    
+    <aside style="width: 25%; height: 100vh;">
+    
+      <div style="border: 1px solid; border-radius: 8px;">
+        <div>Barre de recherche</div>
+
+        <NuxtLink v-for="channel in channels.member" :key="channel.id"
+          :to="`/${channel.slug}`">
+          <div
+            style="border-bottom: 1px gray; padding:1rem;">
+            {{ channel.name }}
+          </div>
+        </NuxtLink>
+      </div>
+    </aside>
+
+
+    <div style=" width: 75%; height: 100vh;">
+      <!-- <NuxtRouteAnnouncer /> -->
+      
+      <NuxtPage />
+    </div>
+  </main>
+  <footer style="background: pink;">
+    Footer content
+  </footer>
 </template>
+
+<script setup>
+useSeoMeta({
+  description: 'Page description',
+  meta: [
+	{ name: 'description', content: 'Page description for SEO' }
+  ]
+})
+useHead({
+  htmlAttrs: {
+    lang: 'fr'
+  },
+  titleTemplate: '%s | @here'
+})
+
+
+const { data: channels, pending, error } = await useFetch(`${import.meta.env.VITE_API_URL}/channels`,
+  {
+    headers: {
+      Authorization: `Bearer ${import.meta.env.VITE_API_TOKEN}`
+    }
+  }
+)
+
+</script>
