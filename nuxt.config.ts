@@ -10,10 +10,13 @@ export default defineNuxtConfig({
       tailwindcss(),
     ],
   },
+  modules: [
+    '@pinia/nuxt'
+  ],
   components: [
     {
       path: '~/components',
-      pathPrefix: false,
+      // pathPrefix: false,
     },
   ],
   // runtimeConfig: {
