@@ -19,10 +19,4 @@ export default defineNuxtConfig({
       // pathPrefix: false,
     },
   ],
-  // runtimeConfig: {
-  //   apiToken: process.env.API_TOKEN,
-  //   public: {
-  //     apiURL: process.env.API_URL,
-  //   },
-  // },
 })
