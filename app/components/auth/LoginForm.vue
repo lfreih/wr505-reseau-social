@@ -1,6 +1,6 @@
 <template>
     <form @submit.prevent="handleLogin" class="space-y-6">
-        <UiAppInput 
+        <UiInput 
             id="email"
             label="Email"
             type="email"
@@ -8,7 +8,7 @@
             placeholder="votre@email.com"
         />
       
-        <UiAppInput 
+        <UiInput
             id="password"
             label="Mot de passe"
             type="password"
@@ -16,9 +16,9 @@
             placeholder="••••••••"
         />
 
-        <UiAppButton type="submit" :disabled="loading">
+        <UiButton type="submit" :disabled="loading">
             {{ loading ? 'Connexion en cours...' : 'Se connecter' }}
-        </UiAppButton>
+        </UiButton>
     </form>
 </template>
 
@@ -32,7 +32,7 @@ const loading = ref(false)
 async function handleLogin() {
     loading.value = true
     try {
-        console.log(email.value, password.value)
+        // console.log(email.value, password.value)
 
         await login({
             email: email.value,

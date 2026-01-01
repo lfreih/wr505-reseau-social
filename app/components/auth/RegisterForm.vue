@@ -1,6 +1,6 @@
 <template>
     <form @submit.prevent="handleRegister" class="space-y-6">
-        <UiAppInput 
+        <UiInput 
             id="displayName"
             label="Pseudo"
             type="text"
@@ -8,7 +8,7 @@
             placeholder="Votre pseudo"
         />
 
-        <UiAppInput 
+        <UiInput 
             id="email"
             label="Email"
             type="email"
@@ -16,7 +16,7 @@
             placeholder="votre@email.com"
         />
       
-        <UiAppInput 
+        <UiInput 
             id="password"
             label="Mot de passe"
             type="password"
@@ -24,9 +24,9 @@
             placeholder="••••••••"
         />
 
-        <UiAppButton type="submit" :disabled="loading">
+        <UiButton type="submit" :disabled="loading">
             {{ loading ? 'Inscription en cours...' : 'S\'inscrire' }}
-        </UiAppButton>
+        </UiButton>
     </form>
 </template>
 
@@ -52,7 +52,6 @@ async function handleRegister() {
         navigateTo('/login') // Redirection
     } catch (error) {
         // console.error({error})
-        // console.error("Détails de l'erreur :", error.data)
 
         // Gestion d'erreur uniforme
         const message = error.data?.error || "Une erreur est survenue"
