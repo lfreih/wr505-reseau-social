@@ -21,7 +21,7 @@ export const useAuthStore = defineStore('auth', {
             tokenCookie.value = newToken // Sauvegarde dans le navigateur
         },
 
-        login(userData) {
+        setUser(userData) {
             this.user = userData // Les infos (nom, email) deviennent globales
         },
 
