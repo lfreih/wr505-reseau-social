@@ -36,7 +36,7 @@ export const useAuth = () => {
             
             // Mise à jour du store
             authStore.setToken(data.token)
-            authStore.login(data.user)
+            await fetchMe() // On récupère l'utilisateur immédiatement après
         
             return data
         } catch (error) {
@@ -44,8 +44,31 @@ export const useAuth = () => {
         }
     }
 
+    const fetchMe = async () => {
+        if (!authStore.token) return
+
+        try {
+            const data = await $fetch(`${baseUrlSlug}/users/me`, {
+                method: 'GET',
+                headers: {
+                    Authorization: `Bearer ${authStore.token}`
+                }
+            })
+            // console.log('Réponse API :', data)
+
+            authStore.setUser(data)
+
+            return data
+        } catch (error) {
+            authStore.logout()
+            throw error
+        }
+    }
+
+
     return {
         register,
-        login
+        login,
+        fetchMe
     }
 }
