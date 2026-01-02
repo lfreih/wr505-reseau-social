@@ -36,10 +36,15 @@
 
             </div>
 
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
-              class="text-gray-500">
-              <path d="m9 18 6-6-6-6"/>
+            <NuxtLink to="/profil/edit">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
+                class="text-gray-500">
+                <path d="m9 18 6-6-6-6"/>
             </svg>
+            </NuxtLink>
+
+              
+            
         </div>
     </div>
     
@@ -81,12 +86,12 @@
     <div class="mb-5 flex gap-4 pt-10">
         <button @click="authStore.logout()" 
           class="cursor-pointer flex justify-center items-center w-full h-12 px-4 gap-2 bg-red-50 rounded-xl sm:text-sm text-red-600">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
+            <!-- <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
             >
               <path d="m16 17 5-5-5-5"/>
               <path d="M21 12H9"/>
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-            </svg>
+            </svg> -->
             <span>Déconnexion</span>
         </button>
     </div>

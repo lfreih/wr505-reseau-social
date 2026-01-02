@@ -2,7 +2,7 @@
   <div>
     <Header />
 
-    <main class="p-4">
+    <main>
       <!-- <aside style="width: 25%; height: 100vh;">
     
       <div style="border: 1px solid; border-radius: 8px;">
