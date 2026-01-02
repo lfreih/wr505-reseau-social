@@ -1,5 +1,5 @@
 <template>
-    <ProfilUpdateForm />
+    <ProfileUpdateForm />
 </template>
 
 <script setup>

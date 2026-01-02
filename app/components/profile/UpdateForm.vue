@@ -27,8 +27,10 @@
 const authStore = useAuthStore()
 const username = ref(authStore.user?.username)
 const email = ref(authStore.user?.email)
+const loading = ref(false)
 
 async function handleUpdate() {
+    loading.value = true
     // Ici tu appelleras ton composable useAuth pour mettre à jour
     console.log("Mise à jour de :", username.value)
 }
