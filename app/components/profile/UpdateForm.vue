@@ -18,21 +18,37 @@
         />
 
         <UiButton type="submit" :disabled="loading">
-            {{ loading ? 'Connexion en cours...' : 'Enregistrer' }}
+            {{ loading ? 'Enregistrement en cours...' : 'Enregistrer' }}
         </UiButton>
     </form>
 </template>
 
 <script setup>
+const { updateProfile } = useProfile()
+
 const authStore = useAuthStore()
+
 const username = ref(authStore.user?.username)
 const email = ref(authStore.user?.email)
 const loading = ref(false)
 
 async function handleUpdate() {
     loading.value = true
-    // Ici tu appelleras ton composable useAuth pour mettre à jour
-    console.log("Mise à jour de :", username.value)
+    try {
+        console.log(username.value, email.value)
+
+        await updateProfile({
+            displayName: username.value,
+            email: email.value
+        })
+
+        navigateTo('/profile') // Redirection
+    } catch (error) {
+        console.log({error})
+        alert("Erreur d'édition : " + error.data.detail)
+    } finally {
+        loading.value = false
+    }
 }
 
 </script>

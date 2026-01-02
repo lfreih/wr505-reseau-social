@@ -4,16 +4,23 @@ export const useProfile = () => {
     const baseUrl = `${import.meta.env.VITE_API_URL}`
     const baseUrlSlug = `${import.meta.env.VITE_API_URL}/${import.meta.env.VITE_API_SLUG}`
 
-    const updateUser = async (userData) => {
+    const updateProfile = async (userData) => {
         try {
-            const data = await $fetch(`${baseUrlSlug}/user`, {
-                method: 'POST',
+            const data = await $fetch(`${baseUrl}/users/${authStore.user.id}`, {
+                method: 'PATCH',
                 body: {
                     displayName: userData.displayName,
                     email: userData.email,
+                },
+                headers: {
+                    'Content-Type': 'application/merge-patch+json',
+                    Authorization: `Bearer ${authStore.token}`,
+                    Accept: `application/ld+json`
                 }
             })
-            // console.log('Réponse API :', data)
+            console.log('Réponse API :', data)
+
+            await fetchMe() // On récupère l'utilisateur mis à jour
 
             return data
         } catch (error) {
@@ -23,6 +30,6 @@ export const useProfile = () => {
 
 
     return {
-        updateUser
+        updateProfile
     }
 }
