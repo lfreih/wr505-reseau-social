@@ -16,14 +16,6 @@
             v-model="email"
             placeholder="votre@email.com"
         />
-      
-        <UiInput
-            id="password"
-            label="Mot de passe"
-            type="password"
-            v-model="password"
-            placeholder="••••••••"
-        />
 
         <UiButton type="submit" :disabled="loading">
             {{ loading ? 'Connexion en cours...' : 'Enregistrer' }}

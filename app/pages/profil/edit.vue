@@ -7,7 +7,8 @@ useHead({
     title: 'Éditer mon profil',
 })
 definePageMeta({
-    layout: 'action'
+    layout: 'action',
+    title: 'Éditer mon profil'
 })
 
 </script>

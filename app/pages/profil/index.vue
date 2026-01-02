@@ -110,7 +110,8 @@ useHead({
 })
 
 definePageMeta({
-  layout: 'action' // Utilise le header avec flèche retour
+  layout: 'action',
+  title: 'Mon profil',
 })
 
 const authStore = useAuthStore()
