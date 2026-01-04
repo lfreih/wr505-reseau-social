@@ -1,6 +1,6 @@
 <template>
     <NuxtLink 
-        :to="`/channels/${channel.id}`"
+        :to="`/channels/${channel.slug}`"
         class="flex items-center justify-between p-4 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md hover:border-sky-200 transition-all active:scale-[0.98] group"
     >
         <div class="flex items-center gap-4">

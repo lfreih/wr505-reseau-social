@@ -18,9 +18,25 @@ export const useChannel = () => {
         }
     }
 
-    const getChannelById = async (channelId) => {
+    // const getChannelById = async (channelId) => {
+    //     try {
+    //         const data = await $fetch(`${baseUrlSlug}/channels/by-id/${channelId}`, {
+    //             method: 'GET',
+    //             headers: {
+    //                 Authorization: `Bearer ${authStore.token}`
+    //             }
+    //         })
+    //         console.log('Réponse API :', data)
+
+    //         return data
+    //     } catch (error) {
+    //         throw error
+    //     }
+    // }
+
+    const getChannelBySlug = async (channelSlug) => {
         try {
-            const data = await $fetch(`${baseUrlSlug}/channels/by-id/${channelId}`, {
+            const data = await $fetch(`${baseUrlSlug}/channels/${channelSlug}`, {
                 method: 'GET',
                 headers: {
                     Authorization: `Bearer ${authStore.token}`
@@ -40,6 +56,7 @@ export const useChannel = () => {
     //             method: 'POST',
     //             body: {
     //                 name: channelData.name,
+    //                 image: channelData.image,
     //                 // tags: []
     //             },
     //             headers: {
@@ -57,6 +74,7 @@ export const useChannel = () => {
 
     return {
         getChannels, 
-        getChannelById
+        // getChannelById, 
+        getChannelBySlug
     }
 }
