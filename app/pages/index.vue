@@ -1,4 +1,5 @@
 <template>
+  <!-- TODO: Barre de recherche (à coder) -->
   <ChatChannelList>
   </ChatChannelList>
 </template>

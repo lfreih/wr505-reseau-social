@@ -1,17 +1,32 @@
 <template>
-    <div v-if="loading">Chargement...</div>
-    <ul v-else class="space-y-2">
-        <li v-for="channel in channels" :key="channel.id" 
-            class="p-4 bg-gray-100 rounded-xl flex justify-between">
-            <span>{{ channel.name }}</span>
-            <span class="text-gray-400 text-sm">#{{ channel.slug }}</span>
-        </li>
-    </ul>
+    <div class="p-4 space-y-4">
+        <div class="flex justify-between items-center">
+            <h1 class="text-2xl font-bold px-2">Discussions</h1>
+            <!-- TODO: Bouton de création de channel -->
+        </div>
+        
 
-    <p v-if="!loading && channels.length === 0">
+        <div v-if="loading" 
+            class="flex justify-center py-10">
+            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-sky-500">
+            </div>
+        </div>
+
+        <!-- TODO: Bouton de modification de channel + page de modification -->
+        <!-- TODO: Bouton de suppression de channel + modal de confirmation -->
+        <div v-else class="space-y-3">
+            <ChatChannelCard 
+                v-for="item in channels" 
+                :key="item.id" 
+                :channel="item" 
+            />
+        </div>
+    </div>
+
+    <p v-if="!loading && channels.length === 0"
+        class="text-center text-gray-400 mt-10">
         Aucun channel trouvé.
     </p>
-
 </template>
 
 <script setup>
