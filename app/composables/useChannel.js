@@ -42,7 +42,7 @@ export const useChannel = () => {
                     Authorization: `Bearer ${authStore.token}`
                 }
             })
-            console.log('Réponse API :', data)
+            // console.log('Réponse API :', data)
 
             return data
         } catch (error) {
