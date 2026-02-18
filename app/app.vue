@@ -11,11 +11,16 @@ useSeoMeta({
 	{ name: 'description', content: 'Page description for SEO' }
   ]
 })
+
+const appConfig = useAppConfig()
+
 useHead({
   htmlAttrs: {
     lang: 'fr'
   },
-  titleTemplate: '%s | @here'
+  titleTemplate: (chunk) => {
+    return chunk ? `${chunk} | ${appConfig.name}` : appConfig.name
+  }
 })
 
 
