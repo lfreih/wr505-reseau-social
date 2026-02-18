@@ -28,15 +28,22 @@
 </template>
 
 <script setup>
-defineProps({
+const props = defineProps({
     modelValue: String,
+    placeholder: {
+        type: String,
+        default: 'Rechercher...'
+    }, 
+    modelValue: {
+        type: String,
+        default: ''
+    },
     placeholder: {
         type: String,
         default: 'Rechercher...'
     }
 })
 
-const props = defineProps(['modelValue', 'placeholder'])
 const emit = defineEmits(['update:modelValue'])
 
 let timeout = null
