@@ -6,6 +6,7 @@
             type="email"
             v-model="email"
             placeholder="votre@email.com"
+            required
         />
       
         <UiInput
@@ -14,6 +15,7 @@
             type="password"
             v-model="password"
             placeholder="••••••••"
+            required
         />
 
         <UiButton type="submit" :disabled="loading">

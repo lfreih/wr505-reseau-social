@@ -12,7 +12,7 @@
                 @input="$emit('update:modelValue', $event.target.value)"
                 class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-sky-500 focus:border-sky-500 sm:text-sm pr-10"
                 :placeholder="placeholder"
-                required
+                :required="required"
             />
             
             <button v-if="type === 'password'"
@@ -35,7 +35,32 @@
 </template>
 
 <script setup>
-const props = defineProps(['modelValue', 'label', 'type', 'id', 'placeholder'])
+const props = defineProps({
+    modelValue: {
+        type: String,
+        default: ''
+    },
+    label: {
+        type: String,
+        required: true
+    },
+    type: {
+        type: String,
+        default: 'text'
+    },
+    id: {
+        type: String,
+        required: true
+    },
+    placeholder: {
+        type: String,
+        default: ''
+    },
+    required: {
+        type: Boolean,
+        default: false
+    }
+ })
 defineEmits(['update:modelValue'])
 
 const currentType = ref(props.type)

@@ -10,3 +10,9 @@
         </p>
     </NuxtLayout>
 </template>
+
+<script setup>
+useHead({
+    titleTemplate: 'Connexion'
+})
+</script>

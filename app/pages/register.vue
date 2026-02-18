@@ -11,3 +11,8 @@
     </NuxtLayout>
 </template>
 
+<script setup>
+useHead({
+    titleTemplate: 'Inscription'
+})
+</script>
