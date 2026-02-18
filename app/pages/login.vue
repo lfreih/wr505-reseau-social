@@ -6,13 +6,13 @@
 
         <p class="mt-4 text-center text-sm text-gray-600">
             Pas encore de compte ? 
-            <NuxtLink to="/register" class="text-blue-600 hover:underline">S'inscrire</NuxtLink>
+            <NuxtLink to="/register" class="text-orange-600 underline">S'inscrire</NuxtLink>
         </p>
     </NuxtLayout>
 </template>
 
 <script setup>
 useHead({
-    titleTemplate: 'Connexion'
+    title: 'Connexion'
 })
 </script>

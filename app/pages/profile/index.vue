@@ -54,13 +54,13 @@
 
             <div @click="toggleTheme"
               class="relative w-14 h-8 flex items-center rounded-full p-1 transition-colors duration-300"
-              :class="isDark ? 'bg-slate-700' : 'bg-sky-400'">
+              :class="isDark ? 'bg-slate-700' : 'bg-orange-400'">
 
               <div 
                 class="bg-white w-6 h-6 rounded-full shadow-md transform transition-transform duration-300 flex items-center justify-center"
                 :class="isDark ? 'translate-x-6' : 'translate-x-0'">
 
-                <svg v-if="!isDark" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="text-sky-500">
+                <svg v-if="!isDark" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="text-orange-500">
                     <circle cx="12" cy="12" r="4"/><path d="M12 3v1"/><path d="M12 20v1"/><path d="M3 12h1"/><path d="M20 12h1"/><path d="m18.364 5.636-.707.707"/><path d="m6.343 17.657-.707.707"/><path d="m5.636 5.636.707.707"/><path d="m17.657 17.657.707.707"/>
                 </svg>
 

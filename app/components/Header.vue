@@ -1,5 +1,5 @@
 <template>  
-    <header class="bg-sky-500 py-3 px-4 sticky top-0 z-50 shadow-md">
+    <header class="bg-orange-600/90 py-3 px-4 sticky top-0 z-50 shadow-md">
         <div class="flex justify-between items-center relative h-8">
 
             <div class="z-10 flex items-center">
@@ -20,13 +20,13 @@
                 </slot>
                 <template v-if="!$slots.actions && !showBack">
                     <div v-if="authStore.isAuthenticated && !showBack">
-                        <NuxtLink to="/profile" class="flex hover:bg-sky-600 rounded-lg transition p-1">
+                        <NuxtLink to="/profile" class="flex hover:bg-orange-600 rounded-lg transition p-1">
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/><circle cx="12" cy="12" r="10"/></svg>
                         </NuxtLink>
                     </div>
                     <div v-else-if="!authStore.isAuthenticated && !showBack" class="flex gap-2 text-sm">
                         <NuxtLink to="/login" class="px-3 py-1 bg-white/20 rounded-md">Connexion</NuxtLink>
-                        <NuxtLink to="/register" class="px-3 py-1 bg-white font-medium text-sky-500 rounded-md shadow-sm">Inscription</NuxtLink>
+                        <NuxtLink to="/register" class="px-3 py-1 bg-white font-medium text-orange-500 rounded-md shadow-sm">Inscription</NuxtLink>
                     </div>
                 </template>
             </div>

@@ -17,7 +17,7 @@
 
             <div class="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50">
                 <div v-if="!channel" class="flex justify-center py-10">
-                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-sky-500"></div>
+                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-500"></div>
                 </div>
 
                 <div v-else>
@@ -53,7 +53,7 @@
                 placeholder="Message..." 
                 class="flex-1 bg-transparent border-none focus:ring-0 text-sm py-2"
                 />
-                <button class="text-sky-500 p-2 hover:bg-sky-50 rounded-full transition-colors">
+                <button class="text-orange-500 p-2 hover:bg-orange-50 rounded-full transition-colors">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
                 </svg>

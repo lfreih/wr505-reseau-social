@@ -6,13 +6,13 @@
 
         <p class="mt-4 text-center text-sm text-gray-600">
             Déjà un compte ? 
-            <NuxtLink to="/login" class="text-blue-600 hover:underline">Se connecter</NuxtLink>
+            <NuxtLink to="/login" class="text-orange-600 underline">Se connecter</NuxtLink>
         </p>
     </NuxtLayout>
 </template>
 
 <script setup>
 useHead({
-    titleTemplate: 'Inscription'
+    title: 'Inscription'
 })
 </script>
