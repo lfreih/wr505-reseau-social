@@ -1,64 +1,63 @@
 <template>
-    <NuxtLayout name="action">
 
+    <NuxtLayout name="action" :title="channel?.name">
         <template #actions>
             <button 
                 v-if="channel"
                 @click="openSettings" 
-                class="p-1 hover:bg-white/20 rounded-full transition text-white"
+                class="p-2 hover:bg-black/5 dark:hover:bg-white/10 rounded-xl transition-all text-gray-600 dark:text-gray-300"
             >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>
                 </svg>
             </button>
         </template>
 
-        <div class="flex flex-col h-[calc(100dvh-64px)]">
-
-            <div class="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50">
-                <div v-if="!channel" class="flex justify-center py-10">
-                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-500"></div>
+        <div class="flex flex-col h-[calc(100dvh-66px)] overflow-hidden dark:bg-gray-950 transition-colors">
+        
+            <div class="flex-1 overflow-y-auto overflow-x-hidden px-4 py-2 scroll-smooth">
+                <div v-if="!channel" class="flex flex-col items-center justify-center h-full">
+                    <div class="animate-spin rounded-full h-10 w-10 border-4 border-orange-500/20 border-t-orange-500"></div>
                 </div>
 
-                <div v-else>
-                    <!-- <div class="text-center py-8">
-                        <h1 class="text-xl font-bold text-gray-800">Bienvenue dans #{{ channel.name }}</h1>
-                        <p class="text-gray-500 text-sm px-10">{{ channel.description || 'Début de l\'histoire de ce channel.' }}</p>
-                    </div> -->
-
-                    <!-- <div class="text-center text-xs text-gray-400 uppercase tracking-widest py-4">
-                    Aujourd'hui
-                    </div> -->
-
-                    <div class="max-w-2xl mx-auto p-4 bg-gray-50 min-h-screen">                    
-                        <div class="space-y-4">
-                            <ChatPublicationCard 
-                                v-for="pub in publications" 
-                                :key="pub.id" 
-                                :pub="pub" 
-                            />
+                <div v-else class="max-w-3xl mx-auto w-full">
+                    <div class="text-center py-10">
+                        <div class="w-14 h-14 bg-orange-100 dark:bg-orange-950/30 text-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-3 text-xl font-black">
+                            {{ channel.name.charAt(0).toUpperCase() }}
                         </div>
+                        <h1 class="text-xl font-black text-gray-900 dark:text-white tracking-tight">#{{ channel.name }}</h1>
+                        
+                        <p class="text-gray-500 dark:text-gray-400 mt-2 max-w-sm mx-auto text-sm italic">
+                            {{ channel.description || 'C\'est le début d\'une nouvelle conversation.' }}
+                        </p>
+                    </div>
 
-                        <div v-if="publications.length === 0" class="text-center py-20 text-gray-400">
-                            Soyez le premier à publier dans cette discussion !
-                        </div>
+                    <div class="space-y-4 pb-4">
+                        <ChatPublicationCard 
+                        v-for="(pub, index) in publications" 
+                        :key="pub.id" 
+                        :pub="pub" 
+                        :is-me="pub.authorId === authStore.user?.id"
+                        :show-day-divider="index === 0 || isDifferentDay(pub, publications[index-1])"
+                        />
                     </div>
                 </div>
             </div>
 
-            <div class="p-4 bg-white border-t border-gray-100">
-            <div class="flex items-center gap-2 bg-gray-100 rounded-2xl px-4 py-2">
-                <input 
-                type="text" 
-                placeholder="Message..." 
-                class="flex-1 bg-transparent border-none focus:ring-0 text-sm py-2"
-                />
-                <button class="text-orange-500 p-2 hover:bg-orange-50 rounded-full transition-colors">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
-                </svg>
-                </button>
-            </div>
+            <div class="p-4 bg-white dark:bg-gray-950 border-t border-gray-100 dark:border-gray-900">
+                <form @submit.prevent="sendMessage" 
+                    class="max-w-3xl mx-auto flex items-center gap-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-1.5 pl-4 focus-within:border-orange-400 transition-all">
+                    <input 
+                        type="text" 
+                        placeholder="Écrire un message..." 
+                        class="flex-1 bg-transparent border-none outline-none focus:ring-0 text-gray-900 dark:text-white text-sm py-2"
+                    />
+                    <button class="bg-orange-500 text-white p-2.5 rounded-xl hover:bg-orange-600 transition-all shadow-md shadow-orange-500/20">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                        </svg>
+                    </button>
+                </form>
             </div>
         </div>
     </NuxtLayout>
@@ -96,4 +95,13 @@ onMounted(async () => {
         alert("Erreur chargement de channel : " + error.message)
     }
 })
+
+const isDifferentDay = (currentPub, previousPub) => {
+    if (!previousPub) return true
+    
+    const currentDate = new Date(currentPub.createdAt).toDateString()
+    const previousDate = new Date(previousPub.createdAt).toDateString()
+    
+    return currentDate !== previousDate
+}
 </script>

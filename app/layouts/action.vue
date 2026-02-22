@@ -1,13 +1,12 @@
 <template>
-    <div>
-        <!-- <Header :title="pageTitle":showBack="true" /> -->
-        <Header :title="pageTitle" :showBack="true">
+    <div class="h-screen flex flex-col bg-gray-50 dark:bg-gray-950 transition-colors">
+        <Header class="flex-none"  :title="pageTitle" :showBack="true">
             <template #actions>
                 <slot name="actions" />
             </template>
         </Header>
 
-        <main class="p-4">
+        <main class="flex-1 flex flex-col w-full max-w-7xl mx-auto">
             <slot />
         </main>
     </div>
