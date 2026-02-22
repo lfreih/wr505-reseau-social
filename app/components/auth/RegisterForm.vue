@@ -27,7 +27,7 @@
             required
         />
 
-        <UiButton type="submit" :disabled="loading">
+        <UiButton type="submit" :disabled="loading" class="text-lg">
             {{ loading ? 'Inscription en cours...' : 'S\'inscrire' }}
         </UiButton>
     </form>
