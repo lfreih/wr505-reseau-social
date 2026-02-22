@@ -112,8 +112,7 @@ onMounted(async () => {
         formName.value = data.name
         formDescription.value = data.description || ''
     } catch (error) {
-        // console.log({error})
-        alert("Erreur chargement de channel : " + error.message)
+        toast.trigger(error.message || "Erreur lors du chargement du groupe", "error")
     }
 })
 
@@ -132,8 +131,6 @@ async function handleUpdateChannel() {
 
     loading.value = true
     try {
-        console.log(formName.value, formDescription.value, channel.value.id)
-
        const newChannel = await updateChannel({
             name: formName.value.trim(),
             description: formDescription.value || '',
@@ -141,12 +138,10 @@ async function handleUpdateChannel() {
         })
 
         channel.value = newChannel
-
         toast.trigger("Groupe mis à jour avec succès !")
 
     } catch (error) {
-        console.log({error})
-        toast.trigger(error.message || "Une erreur est survenue", "error")
+        toast.trigger(error.message || "Erreur lors de la mise à jour du groupe", "error")
     } 
     finally {
         loading.value = false
@@ -154,8 +149,19 @@ async function handleUpdateChannel() {
 }
 
 const handleDeleteChannel = async () => {
-    console.log("Suppression en cours...")
-    showDeleteModal.value = false
-    navigateTo('/')
+    try {
+        // 1. On lance l'appel API
+        await deleteChannel(channel.value.id)
+        
+        // 2. On ferme la modale
+        showDeleteModal.value = false
+        
+        // 3. On affiche un message de succès
+        toast.trigger("Le groupe a été supprimé avec succès")
+        
+        navigateTo('/')
+    } catch (error) {
+        toast.trigger(error.message || "Erreur lors de la suppression du groupe", "error")
+    }
 }
 </script>

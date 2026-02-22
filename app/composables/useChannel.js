@@ -76,8 +76,6 @@ export const useChannel = () => {
 
     const updateChannel = async (channelData) => {
         try {
-            console.log(channelData)
-             
             const data = await $fetch(`${baseUrlSlug}/channels/${channelData.id}`, {
                 method: 'PATCH',
                 body: {
@@ -92,7 +90,7 @@ export const useChannel = () => {
                     Accept: `application/ld+json`
                 }
             })
-            console.log('Réponse API update :', data)
+            // console.log('Réponse API update :', data)
 
             return data
         } catch (error) {
@@ -108,7 +106,6 @@ export const useChannel = () => {
                     Authorization: `Bearer ${authStore.token}`,
                 }
             })
-            console.log('Réponse API :', data)
 
             return data
         } catch (error) {
