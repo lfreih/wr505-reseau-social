@@ -2,11 +2,11 @@
     <form @submit.prevent="handleCreate" 
         class="space-y-6 p-4">
         <UiInput 
-            id="Nom de la discussion"
-            label="Nom de la discussion"
+            id="Nom du groupe"
+            label="Nom du groupe"
             type="text"
             v-model="name"
-            placeholder="Nom de la discussion"
+            placeholder="Nom du groupe"
             required
         />
 
@@ -15,11 +15,11 @@
             label="Description (optionnelle)"
             type="text"
             v-model="description"
-            placeholder="Description de la discussion"
+            placeholder="Description du groupe"
         />
 
         <UiButton type="submit" :disabled="loading">
-            {{ loading ? 'Création en cours...' : 'Créer la discussion' }}
+            {{ loading ? 'Création en cours...' : 'Créer un groupe' }}
         </UiButton>
     </form>
 </template>

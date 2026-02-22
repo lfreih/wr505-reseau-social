@@ -4,10 +4,10 @@
 
 <script setup>
 useHead({
-    title: 'Nouvelle discussion',
+    title: 'Nouveau groupe',
 })
 definePageMeta({
     layout: 'action',
-    title: 'Nouvelle discussion'
+    title: 'Nouveau groupe'
 })
 </script>
