@@ -1,1 +1,7 @@
 @import "tailwindcss";
+
+@theme {
+  /* Tes variables si besoin */
+}
+
+@variant dark (&:where(.dark, .dark *));

@@ -23,5 +23,4 @@ useHead({
   }
 })
 
-
 </script>
