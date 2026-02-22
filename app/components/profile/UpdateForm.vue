@@ -35,7 +35,7 @@ const loading = ref(false)
 async function handleUpdate() {
     loading.value = true
     try {
-        console.log(username.value, email.value)
+        // console.log(username.value, email.value)
 
         await updateProfile({
             displayName: username.value,
@@ -44,7 +44,7 @@ async function handleUpdate() {
 
         navigateTo('/profile') // Redirection
     } catch (error) {
-        console.log({error})
+        // console.log({error})
         alert("Erreur d'édition : " + error.data.detail)
     } finally {
         loading.value = false
