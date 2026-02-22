@@ -1,13 +1,12 @@
 <template>
-    <div v-if="loading" 
-        class="flex justify-center py-10">
-        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-500">
+    <div v-if="loading" class="flex flex-col items-center justify-center py-20 space-y-4">
+        <div class="relative flex items-center justify-center">
+            <div class="animate-spin rounded-full h-12 w-12 border-4 border-orange-500/20 border-t-orange-500"></div>
         </div>
+        <p class="text-sm font-medium text-gray-400 animate-pulse">Chargement des discussions...</p>
     </div>
 
-        <!-- TODO: Bouton de modification de channel + page de modification -->
-        <!-- TODO: Bouton de suppression de channel + modal de confirmation -->
-    <div v-else class="space-y-3">
+    <div v-else-if="channels.length > 0" class="grid gap-4">
         <ChatChannelCard 
             v-for="item in channels" 
             :key="item.id" 
@@ -15,10 +14,11 @@
         />
     </div>
 
-    <p v-if="!loading && channels.length === 0"
-        class="text-center text-gray-400 mt-10">
-        Aucune discussion trouvée
-    </p>
+    <div v-else class="flex flex-col items-center justify-center py-10 px-6 bg-gray-50/50 dark:bg-gray-900/20 rounded-4xl border-2 border-dashed border-gray-200/70 dark:border-gray-800">
+        <p class="text-gray-400 dark:text-gray-500 font-medium">
+            Aucune discussion trouvée
+        </p>
+    </div>
 </template>
 
 <script setup>
