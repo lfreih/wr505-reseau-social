@@ -93,8 +93,11 @@ definePageMeta({
     title: 'Paramètres' 
 })
 
+
 const route = useRoute()
 const { getChannelBySlug, updateChannel, deleteChannel } = useChannel()
+const toast = useToastStore()
+
 const channel = ref(null)
 const formName = ref('')
 const formDescription = ref('')
@@ -139,11 +142,11 @@ async function handleUpdateChannel() {
 
         channel.value = newChannel
 
-        alert("Groupe mis à jour avec succès !")
+        toast.trigger("Groupe mis à jour avec succès !")
 
     } catch (error) {
         console.log({error})
-        alert("Erreur lors de la création : " + (error.message || "Une erreur est survenue"))
+        toast.trigger(error.message || "Une erreur est survenue", "error")
     } 
     finally {
         loading.value = false

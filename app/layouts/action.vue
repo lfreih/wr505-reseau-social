@@ -9,11 +9,25 @@
         <main class="flex-1 flex flex-col w-full max-w-7xl mx-auto">
             <slot />
         </main>
+
+        <UiToast 
+            v-model="toastStore.show"
+            :message="toastStore.message"
+            :type="toastStore.type"
+        />
     </div>
+
 </template>
 
 <script setup>
 const route = useRoute()
+const toastStore = useToastStore()
+
 // On récupère le titre défini dans la page, sinon une valeur par défaut
 const pageTitle = computed(() => route.meta.title || 'Chargement...')
+
+onMounted(() => {
+    // On force la fermeture au cas où un état persisté traînerait
+    toastStore.show = false
+})
 </script>
