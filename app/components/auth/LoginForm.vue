@@ -18,7 +18,7 @@
             required
         />
 
-        <UiButton type="submit" :disabled="loading">
+        <UiButton type="submit" :disabled="loading" class="text-lg">
             {{ loading ? 'Connexion en cours...' : 'Se connecter' }}
         </UiButton>
     </form>

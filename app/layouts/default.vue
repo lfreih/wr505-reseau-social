@@ -1,26 +1,11 @@
 <template>
-  <div>
-    <Header />
+  <div class="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 transition-colors">
+    <Header class="flex-none" />
 
-    <main>
-      <!-- <aside style="width: 25%; height: 100vh;">
-    
-      <div style="border: 1px solid; border-radius: 8px;">
-        <div>Barre de recherche</div>
-
-        <NuxtLink v-for="channel in channels.member" :key="channel.id"
-          :to="`/${channel.slug}`">
-          <div
-            style="border-bottom: 1px gray; padding:1rem;">
-            {{ channel.name }}
-          </div>
-        </NuxtLink>
-      </div>
-    </aside> -->
-
+    <main class="flex-1 flex flex-col w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <slot />
     </main>
 
-    <!-- <Footer /> -->
+    <Footer class="flex-none" />
   </div>
 </template>
