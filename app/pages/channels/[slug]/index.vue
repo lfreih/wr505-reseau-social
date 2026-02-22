@@ -35,11 +35,14 @@
                     <div class="space-y-4 pb-4">
                         <ChatPublicationCard 
                         v-for="(pub, index) in publications" 
-                        :key="pub.id" 
+                        :key="pub['@id']" 
                         :pub="pub" 
-                        :is-me="pub.authorId === authStore.user?.id"
+                        :is-me="isAuthorMe(pub.author)" 
                         :show-day-divider="index === 0 || isDifferentDay(pub, publications[index-1])"
-                        />
+                        :is-dropdown-open="activeDropdownId === pub['@id']"
+                        @toggle-dropdown="toggleDropdown(pub['@id'])"
+                        @close-dropdown="activeDropdownId = null"
+                    />
                     </div>
                 </div>
             </div>
@@ -91,6 +94,8 @@ const loading = ref(false)
 const messageText = ref('')
 const selectedImage = ref(null)
 
+const activeDropdownId = ref(null)
+
 const openSettings = () => {
     // On utilise le slug actuel pour aller à la page de réglages
     navigateTo(`/channels/${route.params.slug}/settings`)
@@ -102,12 +107,26 @@ const canSend = computed(() => {
     return hasText || hasImage
 })
 
+const isAuthorMe = (authorIri) => {
+    if (!authorIri || !authStore.user?.id) return false
+    
+    // Extrait le dernier nombre de l'URL /api/users/id
+    const authorId = authorIri.split('/').pop() 
+    return parseInt(authorId) === authStore.user.id
+}
+
+const toggleDropdown = (id) => {
+    // Si on clique sur le même, on ferme. Sinon, on ouvre le nouveau (et ferme l'ancien)
+    activeDropdownId.value = activeDropdownId.value === id ? null : id
+}
 
 onMounted(async () => {
      try {        
         const data = await getChannelBySlug(route.params.slug)
         channel.value = data
         publications.value = data.publications
+
+        console.log(publications.value)
 
         // Mise à jour du titre du Header dynamiquement
         route.meta.title = data.name 
@@ -131,8 +150,6 @@ async function sendMessage() {
 
     loading.value = true
     try {
-        console.log(messageText.value, channel.value['@id'])
-
         const newPub = await createPublication({
             title: '',
             channelIRI: channel.value['@id'],
@@ -146,8 +163,6 @@ async function sendMessage() {
         // Reset du champ
         messageText.value = ''
     } catch (error) {
-        console.log(error)
-
         toast.trigger(error.message || "Erreur lors de l'envoi d'un message", "error")
     } 
     finally {
