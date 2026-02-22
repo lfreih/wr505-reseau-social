@@ -48,11 +48,18 @@
                 <form @submit.prevent="sendMessage" 
                     class="max-w-3xl mx-auto flex items-center gap-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-1.5 pl-4 focus-within:border-orange-400 transition-all">
                     <input 
+                        v-model="messageText" 
                         type="text" 
                         placeholder="Écrire un message..." 
                         class="flex-1 bg-transparent border-none outline-none focus:ring-0 text-gray-900 dark:text-white text-sm py-2"
                     />
-                    <button class="bg-orange-500 text-white p-2.5 rounded-xl hover:bg-orange-600 transition-all shadow-md shadow-orange-500/20">
+                    <button :disabled="!canSend"
+                        :class="[
+                            'p-2.5 rounded-xl transition-all duration-300 shadow-md',
+                            canSend 
+                                ? 'bg-orange-500 text-white shadow-orange-500/20 hover:bg-orange-600 scale-100' 
+                                : 'bg-gray-200 dark:bg-gray-800 text-gray-400 cursor-not-allowed scale-95 opacity-50 shadow-none'
+                    ]">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
                         </svg>
@@ -72,15 +79,29 @@ definePageMeta({
 
 const route = useRoute()
 const { getChannelBySlug } = useChannel()
+const { createPublication } = usePublication()
+
+const toast = useToastStore()
 const authStore = useAuthStore()
 
 const channel = ref(null)
 const publications = ref([])
+const loading = ref(false)
+
+const messageText = ref('')
+const selectedImage = ref(null)
 
 const openSettings = () => {
     // On utilise le slug actuel pour aller à la page de réglages
     navigateTo(`/channels/${route.params.slug}/settings`)
 }
+
+const canSend = computed(() => {
+    const hasText = messageText.value && messageText.value.trim().length > 0
+    const hasImage = selectedImage.value !== null
+    return hasText || hasImage
+})
+
 
 onMounted(async () => {
      try {        
@@ -90,9 +111,8 @@ onMounted(async () => {
 
         // Mise à jour du titre du Header dynamiquement
         route.meta.title = data.name 
-    } catch (error) {
-        // console.log({error})
-        alert("Erreur chargement de channel : " + error.message)
+    } catch (error) {        
+        toast.trigger(error.message || "Erreur lors du chargement du groupe", "error")
     }
 })
 
@@ -103,5 +123,35 @@ const isDifferentDay = (currentPub, previousPub) => {
     const previousDate = new Date(previousPub.createdAt).toDateString()
     
     return currentDate !== previousDate
+}
+
+
+async function sendMessage() {
+    if (!canSend.value) return
+
+    loading.value = true
+    try {
+        console.log(messageText.value, channel.value['@id'])
+
+        const newPub = await createPublication({
+            title: '',
+            channelIRI: channel.value['@id'],
+            body: messageText.value,
+            // media: media,
+        })
+
+        // Ajouter la nouvelle publication à la liste locale
+        publications.value.push(newPub)
+
+        // Reset du champ
+        messageText.value = ''
+    } catch (error) {
+        console.log(error)
+
+        toast.trigger(error.message || "Erreur lors de l'envoi d'un message", "error")
+    } 
+    finally {
+        loading.value = false
+    }
 }
 </script>

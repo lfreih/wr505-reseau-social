@@ -15,7 +15,7 @@
         : 'self-start bg-white dark:bg-gray-900 border-gray-100 dark:border-gray-800 text-gray-900 dark:text-white rounded-2xl rounded-tl-none'
     ]">
       
-      <div class="absolute top-2 right-2 z-20">
+      <div v-if="isMe" class="absolute top-2 right-2 z-20">
         <button 
           @click.stop="isDropdownOpen = !isDropdownOpen"
           class="p-1 opacity-100 lg:opacity-0 group-hover:opacity-100 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-black/5 dark:hover:bg-white/5 rounded-lg transition-all"
@@ -28,13 +28,8 @@
         <div v-if="isDropdownOpen" 
              v-click-outside="() => isDropdownOpen = false"
              class="absolute right-0 mt-1 w-48 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl shadow-xl z-50 overflow-hidden py-1">
-          
-          <button @click="handleAction('copy')" class="w-full flex items-center gap-3 px-4 py-2 text-sm text-gray-600 dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-colors">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-            Copier le texte
-          </button>
 
-          <template v-if="isMe">
+          <template>
             <button @click="handleAction('edit')" class="w-full flex items-center gap-3 px-4 py-2 text-sm text-gray-600 dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-colors">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
               Modifier

@@ -127,7 +127,7 @@ const isChanged = computed(() => {
 })
 
 async function handleUpdateChannel() {
-    if (!formName.value) return alert("Le nom est obligatoire")
+    if (!formName.value) return toast.trigger("Le nom est obligatoire", "error")
 
     loading.value = true
     try {
