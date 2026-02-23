@@ -30,6 +30,30 @@ export const usePublication = () => {
         }
     }
 
+    const updatePublication = async (publicationData) => {
+        try {
+            console.log(publicationData)
+
+            const data = await $fetch(`${baseUrlSlug}/publications/${publicationData.id}`, {
+                method: 'PATCH',
+                body: {
+                    body: publicationData.body,
+                    // media: publicationData.media,
+                },
+                headers: {
+                    'Content-Type': 'application/merge-patch+json',
+                    Authorization: `Bearer ${authStore.token}`,
+                    Accept: `application/ld+json`
+                }
+            })
+            console.log('Réponse API update :', data)
+
+            return data
+        } catch (error) {
+            throw error
+        }
+    }
+
     // const getChannels = async () => {
     //     try {
     //         const data = await $fetch(`${baseUrlSlug}/channels`, {
@@ -78,29 +102,7 @@ export const usePublication = () => {
     // }
 
 
-    // const updateChannel = async (channelData) => {
-    //     try {
-    //         const data = await $fetch(`${baseUrlSlug}/channels/${channelData.id}`, {
-    //             method: 'PATCH',
-    //             body: {
-    //                 name: channelData.name,
-    //                 description: channelData.description,
-    //                 image: channelData.image,
-    //                 // tags: [], description
-    //             },
-    //             headers: {
-    //                 'Content-Type': 'application/merge-patch+json',
-    //                 Authorization: `Bearer ${authStore.token}`,
-    //                 Accept: `application/ld+json`
-    //             }
-    //         })
-    //         // console.log('Réponse API update :', data)
-
-    //         return data
-    //     } catch (error) {
-    //         throw error
-    //     }
-    // }
+    
 
     // const deleteChannel = async (channelId) => {
     //     try {
@@ -120,10 +122,8 @@ export const usePublication = () => {
 
     return {
         createPublication,
-        // getChannels, 
+        updatePublication,
         // getChannelById, 
-        // getChannelBySlug,
-        // updateChannel,
         // deleteChannel
     }
 }

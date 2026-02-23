@@ -15,7 +15,7 @@
 
         <div class="flex flex-col h-[calc(100dvh-66px)] overflow-hidden dark:bg-gray-950 transition-colors">
         
-            <div class="flex-1 overflow-y-auto overflow-x-hidden px-4 py-2 scroll-smooth">
+            <div class="flex-1 overflow-y-auto overflow-x-hidden px-4 py-2 scroll-smooth" ref="scrollContainer">
                 <div v-if="!channel" class="flex flex-col items-center justify-center h-full">
                     <div class="animate-spin rounded-full h-10 w-10 border-4 border-orange-500/20 border-t-orange-500"></div>
                 </div>
@@ -34,24 +34,32 @@
 
                     <div class="space-y-4 pb-4">
                         <ChatPublicationCard 
-                        v-for="(pub, index) in publications" 
-                        :key="pub['@id']" 
-                        :pub="pub" 
-                        :is-me="isAuthorMe(pub.author)" 
-                        :show-day-divider="index === 0 || isDifferentDay(pub, publications[index-1])"
-                        :is-dropdown-open="activeDropdownId === pub['@id']"
-                        @toggle-dropdown="toggleDropdown(pub['@id'])"
-                        @close-dropdown="activeDropdownId = null"
-                    />
+                            v-for="(pub, index) in publications" 
+                            :key="pub['@id']" 
+                            :pub="pub" 
+                            :is-me="isAuthorMe(pub.author)" 
+                            :show-day-divider="index === 0 || isDifferentDay(pub, publications[index-1])" 
+                            :is-dropdown-open="activeDropdownId === pub['@id']" 
+                            @toggle-dropdown="toggleDropdown(pub['@id'])" 
+                            @close-dropdown="activeDropdownId = null" 
+                            @edit-pub="handleEdit" 
+                        />
                     </div>
                 </div>
             </div>
 
             <div class="p-4 bg-white dark:bg-gray-950 border-t border-gray-100 dark:border-gray-900">
-                <form @submit.prevent="sendMessage" 
+                <div v-if="editingPub" 
+                    class="max-w-3xl mx-auto mb-2 flex items-center justify-between px-4 py-2 bg-orange-50 dark:bg-orange-900/20 rounded-xl border border-orange-100 dark:border-orange-800">
+                    <p class="text-xs font-bold text-orange-600">Modification du message...</p>
+                    <button @click="cancelEdit" class="text-xs font-black uppercase text-gray-400 hover:text-red-500 transition-colors">Annuler</button>
+                </div>
+    
+                <form @submit.prevent="editingPub ? handleUpdate() : sendMessage()" 
                     class="max-w-3xl mx-auto flex items-center gap-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-1.5 pl-4 focus-within:border-orange-400 transition-all">
                     <input 
                         v-model="messageText" 
+                        ref="messageInput" 
                         type="text" 
                         placeholder="Écrire un message..." 
                         class="flex-1 bg-transparent border-none outline-none focus:ring-0 text-gray-900 dark:text-white text-sm py-2"
@@ -63,8 +71,8 @@
                                 ? 'bg-orange-500 text-white shadow-orange-500/20 hover:bg-orange-600 scale-100' 
                                 : 'bg-gray-200 dark:bg-gray-800 text-gray-400 cursor-not-allowed scale-95 opacity-50 shadow-none'
                     ]">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                        <svg v-if="!editingPub" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
                         </svg>
                     </button>
                 </form>
@@ -82,7 +90,7 @@ definePageMeta({
 
 const route = useRoute()
 const { getChannelBySlug } = useChannel()
-const { createPublication } = usePublication()
+const { createPublication, updatePublication } = usePublication()
 
 const toast = useToastStore()
 const authStore = useAuthStore()
@@ -95,6 +103,10 @@ const messageText = ref('')
 const selectedImage = ref(null)
 
 const activeDropdownId = ref(null)
+
+const scrollContainer = ref(null)
+
+const editingPub = ref(null)
 
 const openSettings = () => {
     // On utilise le slug actuel pour aller à la page de réglages
@@ -111,8 +123,13 @@ const isAuthorMe = (authorIri) => {
     if (!authorIri || !authStore.user?.id) return false
     
     // Extrait le dernier nombre de l'URL /api/users/id
-    const authorId = authorIri.split('/').pop() 
+    const authorId = getResourceId(authorIri)
     return parseInt(authorId) === authStore.user.id
+}
+
+const getResourceId = (iri) => {
+    if (!iri) return null;
+    return iri.split('/').pop(); // Récupère le dernier élément après le "/"
 }
 
 const toggleDropdown = (id) => {
@@ -126,7 +143,7 @@ onMounted(async () => {
         channel.value = data
         publications.value = data.publications
 
-        console.log(publications.value)
+        // console.log(publications.value)
 
         // Mise à jour du titre du Header dynamiquement
         route.meta.title = data.name 
@@ -144,6 +161,16 @@ const isDifferentDay = (currentPub, previousPub) => {
     return currentDate !== previousDate
 }
 
+const handleEdit = (pub) => {
+    editingPub.value = pub
+    messageText.value = pub.body // Le texte "revient" dans le champ
+    activeDropdownId.value = null // On ferme le menu
+}
+
+const cancelEdit = () => {
+    editingPub.value = null
+    messageText.value = '' // On vide le champ
+}
 
 async function sendMessage() {
     if (!canSend.value) return
@@ -169,4 +196,40 @@ async function sendMessage() {
         loading.value = false
     }
 }
+
+async function handleUpdate() {
+    if (!canSend.value) return
+
+    loading.value = true
+    try {
+
+        const pubId = getResourceId(editingPub.value['@id'])
+        console.log(pubId)
+
+        const updated = await updatePublication({
+            body: messageText.value,
+            id: pubId,
+            // media: media,
+        })
+
+        const index = publications.value.findIndex(p => p['@id'] === updated.id)
+        publications.value.splice(index, 1, updated)
+        toast.trigger("Message modifié !")
+
+        cancelEdit()
+    } catch (error) {
+        toast.trigger(error.message || "Erreur lors de la modification du message", "error")
+    } 
+    finally {
+        loading.value = false
+    }
+}
+
+watch(publications, () => {
+    nextTick(() => {
+        if (scrollContainer.value) {
+            scrollContainer.value.scrollTop = scrollContainer.value.scrollHeight
+        }
+    })
+}, { deep: true })
 </script>
