@@ -121,10 +121,9 @@ const canSend = computed(() => {
 
 const isAuthorMe = (authorIri) => {
     if (!authorIri || !authStore.user?.id) return false
-    
-    // Extrait le dernier nombre de l'URL /api/users/id
     const authorId = getResourceId(authorIri)
-    return parseInt(authorId) === authStore.user.id
+    // On s'assure que les deux sont des nombres pour la comparaison
+    return Number(authorId) === Number(authStore.user.id)
 }
 
 const getResourceId = (iri) => {
@@ -212,9 +211,13 @@ async function handleUpdate() {
             // media: media,
         })
 
-        const index = publications.value.findIndex(p => p['@id'] === updated.id)
-        publications.value.splice(index, 1, updated)
-        toast.trigger("Message modifié !")
+        const index = publications.value.findIndex(p => p['@id'] === editingPub.value['@id'])
+
+        if (index !== -1) {
+            publications.value[index].body = updated.body || messageText.value
+            publications.value[index].updatedAt = updated.updatedAt || new Date().toISOString()
+            toast.trigger("Message modifié !")
+        }
 
         cancelEdit()
     } catch (error) {
