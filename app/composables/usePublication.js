@@ -54,76 +54,25 @@ export const usePublication = () => {
         }
     }
 
-    // const getChannels = async () => {
-    //     try {
-    //         const data = await $fetch(`${baseUrlSlug}/channels`, {
-    //             method: 'GET',
-    //             headers: {
-    //                 Authorization: `Bearer ${authStore.token}`
-    //             }
-    //         })
-    //         // console.log('Réponse API :', data)
-    //         return data
-    //     } catch (error) {
-    //         throw error
-    //     }
-    // }
+    const deletePublication = async (publicationId) => {
+        try {
+            const data = await $fetch(`${baseUrlSlug}/publications/${publicationId}`, {
+                method: 'DELETE',
+                headers: {
+                    Authorization: `Bearer ${authStore.token}`,
+                }
+            })
 
-    // const getChannelById = async (channelId) => {
-    //     try {
-    //         const data = await $fetch(`${baseUrlSlug}/channels/by-id/${channelId}`, {
-    //             method: 'GET',
-    //             headers: {
-    //                 Authorization: `Bearer ${authStore.token}`
-    //             }
-    //         })
-    //         console.log('Réponse API :', data)
-
-    //         return data
-    //     } catch (error) {
-    //         throw error
-    //     }
-    // }
-
-    // const getChannelBySlug = async (channelSlug) => {
-    //     try {
-    //         const data = await $fetch(`${baseUrlSlug}/channels/${channelSlug}`, {
-    //             method: 'GET',
-    //             headers: {
-    //                 Authorization: `Bearer ${authStore.token}`
-    //             }
-    //         })
-    //         // console.log('Réponse API Get :', data)
-
-    //         return data
-    //     } catch (error) {
-    //         throw error
-    //     }
-    // }
-
-
-    
-
-    // const deleteChannel = async (channelId) => {
-    //     try {
-    //         const data = await $fetch(`${baseUrlSlug}/channels/${channelId}`, {
-    //             method: 'DELETE',
-    //             headers: {
-    //                 Authorization: `Bearer ${authStore.token}`,
-    //             }
-    //         })
-
-    //         return data
-    //     } catch (error) {
-    //         throw error
-    //     }
-    // }
+            return data
+        } catch (error) {
+            throw error
+        }
+    }
 
 
     return {
         createPublication,
         updatePublication,
-        // getChannelById, 
-        // deleteChannel
+        deletePublication
     }
 }

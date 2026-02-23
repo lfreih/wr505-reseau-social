@@ -43,6 +43,7 @@
                             @toggle-dropdown="toggleDropdown(pub['@id'])" 
                             @close-dropdown="activeDropdownId = null" 
                             @edit-pub="handleEdit" 
+                            @delete-pub="confirmDeletePub" 
                         />
                     </div>
                 </div>
@@ -71,13 +72,24 @@
                                 ? 'bg-orange-500 text-white shadow-orange-500/20 hover:bg-orange-600 scale-100' 
                                 : 'bg-gray-200 dark:bg-gray-800 text-gray-400 cursor-not-allowed scale-95 opacity-50 shadow-none'
                     ]">
-                        <svg v-if="!editingPub" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
                         </svg>
                     </button>
                 </form>
             </div>
         </div>
+        <UiModalConfirm
+            v-model="showDeletePubModal"
+            title="Supprimer le message ?"
+            confirm-label="Oui, supprimer"
+            variant="danger"
+            @confirm="handleDeletePublication"
+        >
+            <template #message>
+                Es-tu sûr.e de vouloir supprimer définitivement ce message ? Cette action est irréversible.
+            </template>
+        </UiModalConfirm>
     </NuxtLayout>
 </template>
 
@@ -90,7 +102,7 @@ definePageMeta({
 
 const route = useRoute()
 const { getChannelBySlug } = useChannel()
-const { createPublication, updatePublication } = usePublication()
+const { createPublication, updatePublication, deletePublication } = usePublication()
 
 const toast = useToastStore()
 const authStore = useAuthStore()
@@ -100,13 +112,16 @@ const publications = ref([])
 const loading = ref(false)
 
 const messageText = ref('')
+const messageInput = ref(null)
 const selectedImage = ref(null)
-
-const activeDropdownId = ref(null)
 
 const scrollContainer = ref(null)
 
 const editingPub = ref(null)
+
+const activeDropdownId = ref(null)
+const showDeletePubModal = ref(false)
+const pubToDelete = ref(null)
 
 const openSettings = () => {
     // On utilise le slug actuel pour aller à la page de réglages
@@ -118,6 +133,12 @@ const canSend = computed(() => {
     const hasImage = selectedImage.value !== null
     return hasText || hasImage
 })
+
+const focusInput = () => {
+    nextTick(() => {
+        messageInput.value?.focus()
+    })
+}
 
 const isAuthorMe = (authorIri) => {
     if (!authorIri || !authStore.user?.id) return false
@@ -134,6 +155,11 @@ const getResourceId = (iri) => {
 const toggleDropdown = (id) => {
     // Si on clique sur le même, on ferme. Sinon, on ouvre le nouveau (et ferme l'ancien)
     activeDropdownId.value = activeDropdownId.value === id ? null : id
+}
+
+const confirmDeletePub = (pub) => {
+    pubToDelete.value = pub
+    showDeletePubModal.value = true
 }
 
 onMounted(async () => {
@@ -164,6 +190,7 @@ const handleEdit = (pub) => {
     editingPub.value = pub
     messageText.value = pub.body // Le texte "revient" dans le champ
     activeDropdownId.value = null // On ferme le menu
+    focusInput()
 }
 
 const cancelEdit = () => {
@@ -225,6 +252,21 @@ async function handleUpdate() {
     } 
     finally {
         loading.value = false
+    }
+}
+
+
+const handleDeletePublication = async () => {
+    try {
+        const pubId = getResourceId(pubToDelete.value['@id'])
+        await deletePublication(pubId)
+        
+        publications.value = publications.value.filter(p => p['@id'] !== pubToDelete.value['@id'])
+
+        showDeletePubModal.value = false
+        toast.trigger("Message supprimé")
+    } catch (error) {
+        toast.trigger(error.message || "Erreur lors de la suppression du message", "error")
     }
 }
 

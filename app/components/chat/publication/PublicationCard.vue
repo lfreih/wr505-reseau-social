@@ -79,7 +79,12 @@ const props = defineProps({
   isDropdownOpen: { type: Boolean, default: false } // Reçu du parent
 })
 
-const emit = defineEmits(['toggle-dropdown', 'close-dropdown', 'edit-pub'])
+const emit = defineEmits([
+  'toggle-dropdown', 
+  'close-dropdown', 
+  'edit-pub', 
+  'delete-pub'
+])
 
 const isLiked = ref(false)
 const likeCount = ref(Math.floor(Math.random() * 5))
@@ -116,7 +121,7 @@ const handleAction = (type) => {
   if (type === 'edit') {
     emit('edit-pub', props.pub) // On envoie la pub au parent
   } else if (type === 'delete') {
-    // Ta logique de suppression
+    emit('delete-pub', props.pub) // On prévient le parent qu'on veut supprimer CETTE pub
   }
   emit('close-dropdown')
 }
