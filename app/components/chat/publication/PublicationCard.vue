@@ -44,7 +44,7 @@
         </div>
         
         <div v-if="!isMe" class="text-[10px] font-black text-orange-600 dark:text-orange-500 uppercase tracking-wider mb-1 pr-6">
-          {{ pub.author?.name || 'Anonyme' }}
+          {{ authorData?.displayName || 'Chargement...' }}
         </div>
 
         <div class="relative">
@@ -89,6 +89,9 @@ const emit = defineEmits([
 const isLiked = ref(false)
 const likeCount = ref(Math.floor(Math.random() * 5))
 
+const userStore = useUserStore()
+const authorData = ref(null)
+
 // Format pour le séparateur Discord
 const formatDay = (dateString) => {
   const date = new Date(dateString)
@@ -125,4 +128,11 @@ const handleAction = (type) => {
   }
   emit('close-dropdown')
 }
+
+onMounted(async () => {
+    if (!props.isMe && props.pub.author) {
+        // Le store s'occupe de tout : cache ou API.
+        authorData.value = await userStore.fetchUser(props.pub.author)
+    }
+})
 </script>
