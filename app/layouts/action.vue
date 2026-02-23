@@ -6,7 +6,7 @@
             </template>
         </Header>
 
-        <main class="flex-1 flex flex-col w-full max-w-7xl mx-auto">
+        <main class="flex-1 flex flex-col w-full max-w-7xl mx-auto bg-gray-50 dark:bg-gray-950"">
             <slot />
         </main>
 
