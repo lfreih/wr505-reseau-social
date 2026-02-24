@@ -1,27 +1,34 @@
 <template>
-    <form @submit.prevent="handleCreate" 
-        class="space-y-6 p-4">
-        <UiInput 
-            id="Nom du groupe"
-            label="Nom du groupe"
-            type="text"
-            v-model="name"
-            placeholder="Nom du groupe"
-            required
-        />
+    <div class="max-w-md mx-auto w-full px-6 py-8">
+        <form @submit.prevent="handleCreate" class="space-y-6 p-4">
+            <div class="bg-white dark:bg-gray-900 p-6 py-8 rounded-[2.5rem] border border-gray-100 dark:border-gray-800 shadow-sm space-y-5">
+                
+                <UiInput 
+                    id="Nom du groupe"
+                    label="Nom du groupe"
+                    type="text"
+                    v-model="name"
+                    placeholder="Nom du groupe"
+                    required
+                />
 
-        <UiInput 
-            id="description"
-            label="Description (optionnelle)"
-            type="text"
-            v-model="description"
-            placeholder="Description du groupe"
-        />
+                <UiTextarea
+                    id="description" 
+                    label="Description du groupe" 
+                    v-model="description" 
+                    placeholder="À quoi sert ce salon ?" 
+                    rows="4" 
+                />
+            </div>
 
-        <UiButton type="submit" :disabled="loading">
-            {{ loading ? 'Création en cours...' : 'Créer un groupe' }}
-        </UiButton>
-    </form>
+            <div class="pt-3">
+                <UiButton type="submit" :disabled="loading" class="w-full h-14 rounded-2xl shadow-orange-500/20 shadow-lg">
+                    {{ loading ? 'Création...' : 'Créer un groupe' }}
+                </UiButton>
+            </div>
+            
+        </form>
+    </div>
 </template>
 
 <script setup>
@@ -37,7 +44,7 @@ const handleCreate = async () => {
     try {
         const newChannel = await createChannel({
             name: name.value,
-            // description: description.value,
+            description: description.value.trim() || '',
         })
         
         // Redirection vers le nouveau salon créé

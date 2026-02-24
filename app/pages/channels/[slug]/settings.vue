@@ -22,21 +22,15 @@
                     class="w-full"
                     required
                 />
-
-                <div class="flex flex-col w-full mb-5">
-                    <label class="block text-sm font-bold mb-2 transition-colors text-gray-700 dark:text-gray-300 ml-1">
-                        Description
-                    </label>
-                    <textarea
-                        v-model="formDescription"
-                        rows="3"
-                        class="block w-full px-4 py-3.5 rounded-2xl border-2 transition-all outline-none sm:text-sm
-                            bg-gray-50/50 dark:bg-gray-800/50 border-gray-100 dark:border-gray-700
-                            focus:border-orange-500 focus:bg-white dark:focus:bg-gray-800
-                            text-gray-900 dark:text-white placeholder-gray-400"
-                        placeholder="Décrivez l'objectif de ce salon..."
-                    ></textarea>
-                </div>
+                
+                <UiTextarea
+                    id="description" 
+                    label="Description" 
+                    v-model="formDescription" 
+                    placeholder="À quoi sert ce salon ?" 
+                    rows="3" 
+                    class="mb-5"
+                />
 
                 <UiButton 
                     @click="handleUpdateChannel"
