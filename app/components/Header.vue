@@ -35,7 +35,7 @@
               to="/profile" 
               class="flex items-center gap-3 p-1.5 rounded-xl border border-transparent hover:border-gray-200 dark:hover:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-900 transition-all"
             >
-              <span class="text-sm font-semibold text-gray-700 dark:text-gray-200 truncate max-w-[120px]">
+              <span class="font-semibold text-gray-700 dark:text-gray-200 truncate max-w-[120px]">
                 {{ authStore.user?.username || 'Mon profil' }}
               </span>
               <div class="w-8 h-8 rounded-lg bg-orange-100 dark:bg-orange-900/30 text-orange-600 flex items-center justify-center">

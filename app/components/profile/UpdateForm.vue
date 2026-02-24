@@ -41,11 +41,8 @@
                 <UiButton type="submit" :disabled="loading" class="w-full h-14 rounded-2xl shadow-orange-500/20 shadow-lg">
                     {{ loading ? 'Enregistrement...' : 'Enregistrer les modifications' }}
                 </UiButton>
-                
-                <button type="button" @click="navigateTo('/profile')" class="w-full mt-4 text-sm font-bold text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
-                    Annuler
-                </button>
             </div>
+            
         </form>
     </div>
 </template>
