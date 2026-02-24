@@ -5,3 +5,9 @@
 }
 
 @variant dark (&:where(.dark, .dark *));
+
+.dark, .dark * {
+  transition-property: background-color, border-color, text-color, fill, stroke;
+  transition-duration: 500ms;
+  transition-timing-function: ease-in-out;
+}

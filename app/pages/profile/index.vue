@@ -12,7 +12,7 @@
           <UiAvatar 
             :username="authStore.user.username" 
             size="lg" 
-            class="shadow-sm shadow-gray-200/80" 
+            class="shadow-sm shadow-gray-200/80 dark:shadow-gray-400/80" 
           />
         </div>
         
@@ -39,8 +39,12 @@
       <div class="flex items-center justify-between w-full p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-50 dark:border-gray-800 shadow-sm">
         <div class="flex items-center gap-3">
           <div class="p-2 bg-orange-100 dark:bg-orange-950/30 text-orange-600 rounded-xl">
-            <svg v-if="!isDark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 3v1"/><path d="M12 20v1"/><path d="M3 12h1"/><path d="M20 12h1"/><path d="m18.364 5.636-.707.707"/><path d="m6.343 17.657-.707.707"/><path d="m5.636 5.636.707.707"/><path d="m17.657 17.657.707.707"/></svg>
-            <svg v-else width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            
+            <svg v-if="!isDark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/><path d="M12 3v1"/><path d="M12 20v1"/><path d="M3 12h1"/><path d="M20 12h1"/><path d="m18.364 5.636-.707.707"/><path d="m6.343 17.657-.707.707"/><path d="m5.636 5.636.707.707"/><path d="m17.657 17.657.707.707"/>
+            </svg>
+
+            <svg v-else width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           </div>
           <span class="font-semibold text-gray-700 dark:text-gray-200 text-sm">Apparence</span>
         </div>
@@ -51,8 +55,12 @@
           <div class="bg-white w-6 h-6 rounded-full shadow-lg transform transition-transform duration-300 flex items-center justify-center"
             :class="isDark ? 'translate-x-6' : 'translate-x-0'">
             <div :class="isDark ? 'text-slate-800' : 'text-orange-500'">
-               <svg v-if="!isDark" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>
-               <svg v-else width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+
+              <svg v-if="!isDark" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/><path d="M12 3v1"/><path d="M12 20v1"/><path d="M3 12h1"/><path d="M20 12h1"/><path d="m18.364 5.636-.707.707"/><path d="m6.343 17.657-.707.707"/><path d="m5.636 5.636.707.707"/><path d="m17.657 17.657.707.707"/>
+              </svg>
+
+              <svg v-else width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
             </div>
           </div>
         </button>
@@ -94,13 +102,16 @@ definePageMeta({
 })
 
 const authStore = useAuthStore()
+const colorMode = useColorMode()
 
-console.log(authStore.user)
-
-const isDark = ref(false) // A lier à un ColorMode de Nuxt
+const isDark = computed({
+  get: () => colorMode.value === 'dark',
+  set: (val) => {
+    colorMode.preference = val ? 'dark' : 'light'
+  }
+})
 
 const toggleTheme = () => {
   isDark.value = !isDark.value
-  // Logique pour changer le thème (ex: document.documentElement.classList.toggle('dark'))
 }
 </script>
