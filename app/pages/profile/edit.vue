@@ -4,11 +4,11 @@
 
 <script setup>
 useHead({
-    title: 'Éditer mon profil',
+    title: 'Modifier mon profil',
 })
 definePageMeta({
     layout: 'action',
-    title: 'Éditer mon profil'
+    title: 'Modifier mon profil'
 })
 
 </script>
