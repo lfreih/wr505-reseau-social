@@ -2,73 +2,101 @@
   <div class="flex flex-col w-full mb-5 px-2">
     <div v-if="showDayDivider" class="flex items-center my-6">
       <div class="flex-1 h-px bg-gray-200 dark:bg-gray-800"></div>
-      <span class="px-4 text-[10px] font-black uppercase tracking-widest text-gray-500">
+      <span class="px-4 text-[10px] font-black uppercase tracking-widest text-gray-400">
         {{ formatDay(pub.createdAt) }}
       </span>
       <div class="flex-1 h-px bg-gray-200 dark:bg-gray-800"></div>
     </div>
 
-    <div :class="['flex flex-col max-w-[85%] sm:max-w-[75%]', isMe ? 'self-end' : 'self-start']">
+    
+    <div :class="['flex gap-3 max-w-[80%] sm:max-w-[80%]', isMe ? 'flex-row-reverse self-end' : 'flex-row self-start']">
       
-      <div :class="[
-        'group relative p-4 shadow-sm border transition-all duration-200 w-full',
-        isDropdownOpen ? 'z-40' : 'z-10',
-        isMe 
-          ? 'bg-orange-100 border-orange-200/60 text-gray-900 rounded-2xl rounded-tr-none' 
-          : 'bg-white dark:bg-gray-900 border-gray-100 dark:border-gray-800 text-gray-900 dark:text-white rounded-2xl rounded-tl-none'
-      ]">
-        
-        <div v-if="isMe" class="absolute top-2 right-2 z-10">
-          <button 
-            @click.stop="handleDropdownClick" 
-            class="p-1 opacity-100 lg:opacity-0 group-hover:opacity-100 text-gray-600 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-black/5 dark:hover:bg-white/5 rounded-lg transition-all"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>
-            </svg>
-          </button>
 
-          <div v-if="isDropdownOpen" 
-               v-click-outside="() => $emit('close-dropdown')"
-               class="absolute right-0 mt-1 w-40 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl shadow-xl z-50 overflow-hidden py-1">
-            <button @click="handleAction('edit')" class="w-full flex items-center gap-3 px-4 py-2 text-sm text-gray-600 dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-colors">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
-              Modifier
+      <UiAvatar v-if="!isMe" :username="authorData?.displayName" size="sm" />
+
+      <div :class="['flex flex-col', isMe ? 'self-end' : 'self-start']">
+        
+        <div :class="[
+          'group relative p-4 shadow-sm border transition-all duration-200 w-full',
+          isDropdownOpen ? 'z-40' : 'z-10',
+          isMe 
+            ? 'bg-orange-100 border-orange-200/60 text-gray-900 rounded-2xl rounded-tr-none' 
+            : 'bg-white dark:bg-gray-900 border-gray-100 dark:border-gray-800 text-gray-900 dark:text-white rounded-2xl rounded-tl-none'
+        ]">
+          
+          <div v-if="isMe" class="absolute top-2 right-2 z-10">
+            <button 
+              @click.stop="handleDropdownClick" 
+              class="p-1 opacity-100 lg:opacity-0 group-hover:opacity-100 text-gray-600 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-black/5 dark:hover:bg-white/5 rounded-lg transition-all"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>
+              </svg>
             </button>
-            <div class="h-px bg-gray-100 dark:bg-gray-700 my-1"></div>
-            <button @click="handleAction('delete')" class="w-full flex items-center gap-3 px-4 py-2 text-sm text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors font-semibold">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
-              Supprimer
-            </button>
+
+            <div v-if="isDropdownOpen" 
+                v-click-outside="() => $emit('close-dropdown')"
+                class="absolute right-0 mt-1 w-40 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl shadow-xl z-50 overflow-hidden py-1">
+              <button @click="handleAction('edit')" class="w-full flex items-center gap-3 px-4 py-2 text-sm text-gray-600 dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-colors">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+                Modifier
+              </button>
+              <div class="h-px bg-gray-100 dark:bg-gray-700 my-1"></div>
+              <button @click="handleAction('delete')" class="w-full flex items-center gap-3 px-4 py-2 text-sm text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors font-semibold">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                Supprimer
+              </button>
+            </div>
+          </div>
+          
+          <div v-if="!isMe" class="text-[10px] font-black text-orange-600 dark:text-orange-500 uppercase tracking-wider mb-1 pr-6">
+            {{ authorData?.displayName || 'Chargement...' }}
+          </div>
+
+          <div class="relative">
+            <h3 v-if="pub.title" class="text-sm font-bold mb-0.5 leading-tight text-gray-900 dark:text-white" 
+              :class="isMe ? ' pr-8' : ''">
+              {{ pub.title }}
+            </h3>
+            
+            <p class="text-sm leading-relaxed whitespace-pre-line" :class="isMe ? ' pr-8 text-gray-800' : 'text-gray-600 dark:text-gray-400'">
+              {{ pub.body }}
+            </p>
           </div>
         </div>
-        
-        <div v-if="!isMe" class="text-[10px] font-black text-orange-600 dark:text-orange-500 uppercase tracking-wider mb-1 pr-6">
-          {{ authorData?.displayName || 'Chargement...' }}
-        </div>
 
-        <div class="relative">
-          <h3 v-if="pub.title" class="text-sm font-bold mb-0.5 leading-tight text-gray-900 dark:text-white" 
-            :class="isMe ? ' pr-8' : ''">
-            {{ pub.title }}
-          </h3>
-          
-          <p class="text-sm leading-relaxed whitespace-pre-line" :class="isMe ? ' pr-8 text-gray-800' : 'text-gray-600 dark:text-gray-400'">
-            {{ pub.body }}
-          </p>
-        </div>
-      </div>
+        <div class="flex items-center gap-3 mt-1.5" :class="reactions ? 'justify-between flex-row-reverse' : 'justify-end flex-row'">
+            <div class="flex items-center gap-1 px-1 opacity-40 group-hover:opacity-100 transition-opacity">
 
-      <div class="mt-1 flex items-center justify-end gap-1.5 px-1 opacity-60">
-        <span class="text-[9px] font-bold text-gray-500 dark:text-gray-500 uppercase tracking-tight">
-          {{ formatTime(pub.createdAt) }}
-        </span>
-        <svg v-if="pub.updatedAt !== pub.createdAt" class="w-2.5 h-2.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
-        </svg>
+              <span class="text-[9px] font-black text-gray-500 dark:text-gray-400 uppercase">
+                {{ formatTime(pub.createdAt) }}
+              </span>
+              
+              <svg v-if="pub.updatedAt !== pub.createdAt" class="w-2.5 h-2.5 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+              </svg>
+
+            </div>
+
+            <div v-if="reactions && reactions.length > 0" class="flex flex-wrap gap-1">
+
+              <div 
+                v-for="(count, emoji) in groupedReactions" 
+                :key="emoji"
+                class="flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm border border-gray-100 dark:border-gray-700 shadow-sm text-xs transition-all hover:scale-110 active:scale-95 cursor-pointer"
+                @click="addReaction(emoji)"
+              >
+                <span>{{ emoji }}</span>
+                <span v-if="count > 1" class="font-bold text-gray-700 dark:text-gray-300">{{ count }}</span>
+              </div>
+
+            </div>
+          </div>
       </div>
     </div>
+
   </div>
+
 </template>
 
 <script setup>
@@ -86,11 +114,12 @@ const emit = defineEmits([
   'delete-pub'
 ])
 
-const isLiked = ref(false)
-const likeCount = ref(Math.floor(Math.random() * 5))
-
+const toast = useToastStore()
 const userStore = useUserStore()
 const authorData = ref(null)
+
+const { getReactionsByPublication, createReaction, deleteReaction } = useReaction()
+const reactions = ref([])
 
 // Format pour le séparateur Discord
 const formatDay = (dateString) => {
@@ -111,13 +140,15 @@ const formatTime = (dateString) => {
   })
 }
 
-const toggleLike = () => {
-  isLiked.value = !isLiked.value
-  isLiked.value ? likeCount.value++ : likeCount.value--
+const getResourceId = (iri) => {
+    if (!iri) return null;
+    return iri.split('/').pop(); // Récupère le dernier élément après le "/"
 }
 
 const handleDropdownClick = () => {
   emit('toggle-dropdown')
+  
+  // console.log(props.pub)
 }
 
 const handleAction = (type) => {
@@ -129,10 +160,48 @@ const handleAction = (type) => {
   emit('close-dropdown')
 }
 
+// Groupement des emojis : { "❤️": 3, "🔥": 1 }
+const groupedReactions = computed(() => {
+
+  if (!Array.isArray(reactions.value)) return {}
+
+    return reactions.value.reduce((acc, curr) => {
+        if (curr && curr.type) {
+            acc[curr.type] = (acc[curr.type] || 0) + 1
+        }
+        return acc
+    }, {})
+})
+
+const fetchReactions = async () => {
+    const pubId = getResourceId(props.pub['@id'])
+    reactions.value = await getReactionsByPublication(pubId)
+}
+
+const addReaction = async (emoji) => {
+    try {
+      const pubId = getResourceId(props.pub['@id'])
+      console.log(emoji, pubId)
+
+        const newReaction = await createReaction({
+            type: emoji,
+            publication: pubId
+        })
+        // Mise à jour locale pour éviter de re-fetch
+        reactions.value.push(newReaction)
+    } catch (error) {
+        console.log(error)
+        toast.trigger(error.message || "Erreur lors de la modification du message", "error")
+    }
+}
+
+
 onMounted(async () => {
     if (!props.isMe && props.pub.author) {
         // Le store s'occupe de tout : cache ou API.
         authorData.value = await userStore.fetchUser(props.pub.author)
     }
+
+    fetchReactions()
 })
 </script>
