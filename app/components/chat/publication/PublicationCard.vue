@@ -78,7 +78,7 @@
 
             </div>
 
-            <div v-if="reactions && reactions.length > 0" class="flex flex-wrap gap-1">
+            <div v-if="reactions" class="flex flex-wrap gap-1">
 
               <div 
                 v-for="(count, emoji) in groupedReactions" 
@@ -90,6 +90,31 @@
                 <span v-if="count > 1" class="font-bold text-gray-700 dark:text-gray-300">{{ count }}</span>
               </div>
 
+              <div class="relative">
+                <button 
+                  @click.stop="showEmojiPicker = !showEmojiPicker" 
+                  class="p-1.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500 hover:text-orange-500 transition-all"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <path d="M12 5v14M5 12h14"/>
+                  </svg>
+                </button>
+
+                <div 
+                  v-if="showEmojiPicker"
+                  v-click-outside="() => showEmojiPicker = false"
+                  class="absolute bottom-full mb-2 left-0 z-50 flex gap-2 p-2 bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700"
+                >
+                  <button 
+                    v-for="emoji in popularEmojis" 
+                    :key="emoji" 
+                    @click="addReaction(emoji)"
+                    class="hover:scale-125 transition-transform text-lg"
+                  >
+                    {{ emoji }}
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
       </div>
@@ -120,6 +145,10 @@ const authorData = ref(null)
 
 const { getReactionsByPublication, createReaction, deleteReaction } = useReaction()
 const reactions = ref([])
+
+const showEmojiPicker = ref(false) // Pour gérer l'affichage du menu emoji
+const popularEmojis = ['❤️', '👍', '🔥', '😂', '😮']
+
 
 // Format pour le séparateur Discord
 const formatDay = (dateString) => {
@@ -179,13 +208,14 @@ const fetchReactions = async () => {
 }
 
 const addReaction = async (emoji) => {
+  showEmojiPicker.value = false
+
     try {
-      const pubId = getResourceId(props.pub['@id'])
-      console.log(emoji, pubId)
+      // console.log(emoji, props.pub['@id'])
 
         const newReaction = await createReaction({
             type: emoji,
-            publication: pubId
+            pubIri: props.pub['@id']
         })
         // Mise à jour locale pour éviter de re-fetch
         reactions.value.push(newReaction)

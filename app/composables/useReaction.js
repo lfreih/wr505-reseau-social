@@ -12,7 +12,7 @@ export const useReaction = () => {
                     Authorization: `Bearer ${authStore.token}` 
                 }
             })
-            console.log('Réponse API :', data.member)
+            // console.log('Réponse API :', data.member)
 
             return data.member
         } catch(error) {
@@ -26,7 +26,7 @@ export const useReaction = () => {
                 method: 'POST',
                 body: {
                     type: reactionData.type,
-                    publication: reactionData.publication,
+                    publication: reactionData.pubIri,
                 },
                 headers: {
                     Authorization: `Bearer ${authStore.token}`,
