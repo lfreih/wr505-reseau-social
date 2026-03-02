@@ -108,7 +108,8 @@
                 <div 
                   v-if="showEmojiPicker"
                   v-click-outside="() => showEmojiPicker = false"
-                  class="absolute bottom-full mb-2 left-0 z-50 flex gap-2 p-2 bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700"
+                  class="absolute bottom-full mb-2 z-50 flex gap-2 p-2 bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700" 
+                  :class="isMe ? 'right-0' : 'left-0'"
                 >
                   <button 
                     v-for="emoji in popularEmojis" 
