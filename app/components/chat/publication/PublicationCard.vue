@@ -83,8 +83,13 @@
               <div 
                 v-for="(count, emoji) in groupedReactions" 
                 :key="emoji"
-                class="flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm border border-gray-100 dark:border-gray-700 shadow-sm text-xs transition-all hover:scale-110 active:scale-95 cursor-pointer"
-                @click="addReaction(emoji)"
+                class="flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm border shadow-sm text-xs transition-all hover:scale-110 active:scale-95 cursor-pointer"
+                :class="[
+                  getMyReaction(emoji) 
+                    ? 'bg-orange-100 border-orange-300 text-orange-700 dark:bg-orange-500/20 dark:border-orange-500/50 dark:text-orange-400' 
+                    : 'bg-white/50 dark:bg-gray-800/50 border-gray-100 dark:border-gray-700 text-gray-700 dark:text-gray-300'
+                ]"
+                @click.stop="handleToggleReaction(emoji)"
               >
                 <span>{{ emoji }}</span>
                 <span v-if="count > 1" class="font-bold text-gray-700 dark:text-gray-300">{{ count }}</span>
@@ -108,7 +113,7 @@
                   <button 
                     v-for="emoji in popularEmojis" 
                     :key="emoji" 
-                    @click="addReaction(emoji)"
+                    @click.stop="handleToggleReaction(emoji)"
                     class="hover:scale-125 transition-transform text-lg"
                   >
                     {{ emoji }}
@@ -141,6 +146,7 @@ const emit = defineEmits([
 
 const toast = useToastStore()
 const userStore = useUserStore()
+const authStore = useAuthStore()
 const authorData = ref(null)
 
 const { getReactionsByPublication, createReaction, deleteReaction } = useReaction()
@@ -202,27 +208,49 @@ const groupedReactions = computed(() => {
     }, {})
 })
 
+const getMyReaction = (emoji) => {
+    if (!Array.isArray(reactions.value)) return null
+    
+    const myIri = `/api/users/${authStore.user.id}`
+    
+    return reactions.value.find(r => 
+        r.type === emoji && 
+        (r.author === myIri)
+    )
+}
+
+const handleToggleReaction = async (emoji) => {
+    showEmojiPicker.value = false
+    const existingReaction = getMyReaction(emoji)
+
+    try {
+        if (existingReaction) {
+            // CAS 1 : La réaction existe déjà -> On la supprime
+            const reactionId = getResourceId(existingReaction['@id'] || existingReaction.id)
+            await deleteReaction(reactionId)
+            
+            // Mise à jour locale : on filtre le tableau pour retirer la réaction
+            reactions.value = reactions.value.filter(r => 
+                (r['@id'] || r.id) !== (existingReaction['@id'] || existingReaction.id)
+            )
+            // toast.trigger("Réaction retirée")
+        } else {
+            // CAS 2 : Elle n'existe pas -> On l'ajoute
+            const newReaction = await createReaction({
+                type: emoji,
+                pubIri: props.pub['@id']
+            })
+            reactions.value.push(newReaction)
+        }
+    } catch (error) {
+        console.error(error)
+        toast.trigger(error.message || "Action impossible", "error")
+    }
+}
+
 const fetchReactions = async () => {
     const pubId = getResourceId(props.pub['@id'])
     reactions.value = await getReactionsByPublication(pubId)
-}
-
-const addReaction = async (emoji) => {
-  showEmojiPicker.value = false
-
-    try {
-      // console.log(emoji, props.pub['@id'])
-
-        const newReaction = await createReaction({
-            type: emoji,
-            pubIri: props.pub['@id']
-        })
-        // Mise à jour locale pour éviter de re-fetch
-        reactions.value.push(newReaction)
-    } catch (error) {
-        console.log(error)
-        toast.trigger(error.message || "Erreur lors de la modification du message", "error")
-    }
 }
 
 
