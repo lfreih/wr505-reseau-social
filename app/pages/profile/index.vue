@@ -25,10 +25,10 @@
           </p>
         </div>
 
-        <div v-if="authStore.user.bio" class="w-full pt-2">
+        <div v-if="authStore.user.biographie" class="w-full pt-2">
           <div class="px-4 py-3 bg-gray-50 dark:bg-gray-800/50 rounded-2xl border border-gray-100 dark:border-gray-800/50">
             <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-300 italic">
-              « {{ authStore.user.bio }} »
+              « {{ authStore.user.biographie }} »
             </p>
           </div>
         </div>

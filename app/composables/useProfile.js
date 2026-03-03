@@ -1,4 +1,6 @@
 export const useProfile = () => {
+    const { fetchMe } = useAuth()
+
     const authStore = useAuthStore() // Store Pinia
 
     const baseUrl = `${import.meta.env.VITE_API_URL}`
@@ -11,6 +13,7 @@ export const useProfile = () => {
                 body: {
                     displayName: userData.displayName,
                     email: userData.email,
+                    biographie: userData.biographie,
                 },
                 headers: {
                     'Content-Type': 'application/merge-patch+json',
@@ -18,7 +21,7 @@ export const useProfile = () => {
                     Accept: `application/ld+json`
                 }
             })
-            console.log('Réponse API :', data)
+            // console.log('Réponse API :', data)
 
             await fetchMe() // On récupère l'utilisateur mis à jour
 

@@ -22,7 +22,7 @@ export const usePublication = () => {
                     Accept: `application/ld+json`
                 }
             })
-            console.log('Réponse API :', data)
+            // console.log('Réponse API :', data)
 
             return data
         } catch (error) {
@@ -46,7 +46,7 @@ export const usePublication = () => {
                     Accept: `application/ld+json`
                 }
             })
-            console.log('Réponse API update :', data)
+            // console.log('Réponse API update :', data)
 
             return data
         } catch (error) {

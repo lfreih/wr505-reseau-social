@@ -34,7 +34,7 @@ export const useReaction = () => {
                     Accept: `application/ld+json`
                 }
             })
-            console.log('Réponse API :', data)
+            // console.log('Réponse API :', data)
 
             return data
         } catch(error) {
@@ -50,7 +50,7 @@ export const useReaction = () => {
                     Authorization: `Bearer ${authStore.token}`,
                 }
             })
-            console.log('Réponse API :', data)
+            // console.log('Réponse API :', data)
 
             return data
         } catch(error) {

@@ -1,10 +1,8 @@
 <template>
     <div class="max-w-md mx-auto w-full px-6 py-8">
         <form @submit.prevent="handleUpdate" class="space-y-6">
-            <div class="bg-white dark:bg-gray-900 p-6 pt-8 rounded-[2.5rem] border border-gray-100 dark:border-gray-800 shadow-sm space-y-5">
+            <div class="bg-white dark:bg-gray-900 p-6 py-8 rounded-[2.5rem] border border-gray-100 dark:border-gray-800 shadow-sm space-y-5">
                 
-                <!-- <p class="text-xl font-bold text-center mb-6">Modifier votre profil</p> -->
-
                 <UiInput 
                     id="displayName"
                     label="Pseudo"
@@ -21,20 +19,13 @@
                     placeholder="votre@email.com"
                 />
 
-                <!-- <div class="flex flex-col w-full">
-                    <label class="block text-sm font-bold mb-2 text-gray-700 dark:text-gray-300 ml-1">
-                        Biographie
-                    </label>
-                    <textarea
-                        v-model="bio"
-                        rows="4"
-                        class="block w-full px-4 py-3.5 rounded-2xl border-2 transition-all outline-none sm:text-sm
-                            bg-gray-50/50 dark:bg-gray-800/50 border-gray-100 dark:border-gray-700
-                            focus:border-orange-500 focus:bg-white dark:focus:bg-gray-800
-                            text-gray-900 dark:text-white placeholder-gray-400"
-                        placeholder="Parlez-nous de vous..."
-                    ></textarea>
-                </div> -->
+                <UiTextarea
+                    id="biographie" 
+                    label="Biographie" 
+                    v-model="biographie" 
+                    placeholder="Me présenter ?" 
+                    rows="4" 
+                />
             </div>
 
             <div class="pt-3">
@@ -49,11 +40,12 @@
 
 <script setup>
 const { updateProfile } = useProfile()
-
 const authStore = useAuthStore()
+const toast = useToastStore()
 
 const username = ref(authStore.user?.username)
 const email = ref(authStore.user?.email)
+const biographie = ref(authStore.user?.biographie)
 const loading = ref(false)
 
 async function handleUpdate() {
@@ -63,13 +55,15 @@ async function handleUpdate() {
 
         await updateProfile({
             displayName: username.value,
-            email: email.value
+            email: email.value,
+            biographie: biographie.value.trim() || ''
         })
 
+        toast.trigger("Profil mis à jour avec succès !")
         navigateTo('/profile') // Redirection
     } catch (error) {
         // console.log({error})
-        alert("Erreur d'édition : " + error.data.detail)
+        toast.trigger(error.message || "Erreur d'édition", "error")
     } finally {
         loading.value = false
     }

@@ -10,10 +10,10 @@ export const useToastStore = defineStore('toast', () => {
     const router = useRouter()
 
     // On surveille chaque changement de page
-    watch(() => router.currentRoute.value.fullPath, () => {
-        show.value = false
-        if (timer) clearTimeout(timer)
-    })
+    // watch(() => router.currentRoute.value.fullPath, () => {
+    //     show.value = false
+    //     if (timer) clearTimeout(timer)
+    // })
 
     const trigger = (msg, toastType = 'success') => {
         // Si un toast est déjà affiché, on le réinitialise
