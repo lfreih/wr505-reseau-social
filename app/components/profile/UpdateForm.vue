@@ -39,7 +39,7 @@
 
             <div class="pt-3">
                 <UiButton type="submit" :disabled="loading" class="w-full h-14 rounded-2xl shadow-orange-500/20 shadow-lg">
-                    {{ loading ? 'Enregistrement...' : 'Enregistrer les modifications' }}
+                    {{ loading ? 'Enregistrement en cours...' : 'Enregistrer les modifications' }}
                 </UiButton>
             </div>
             

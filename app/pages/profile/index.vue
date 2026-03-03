@@ -66,7 +66,9 @@
         </button>
       </div>
 
-      <button class="flex items-center justify-between w-full p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-50 dark:border-gray-800 shadow-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-all group">
+      <NuxtLink to="/profile/reset-password"
+        class="flex items-center justify-between w-full p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-50 dark:border-gray-800 shadow-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-all group">
+
         <div class="flex items-center gap-3">
           <div class="p-2 bg-gray-100 dark:bg-gray-800 text-gray-500 rounded-xl group-hover:bg-orange-100 dark:group-hover:bg-orange-950/30 group-hover:text-orange-600 transition-colors">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -76,7 +78,7 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-gray-300 group-hover:text-orange-500 transition-colors">
           <path d="m9 18 6-6-6-6"/>
         </svg>
-      </button>
+      </NuxtLink>
     </div>
 
     <div class="pt-6">
