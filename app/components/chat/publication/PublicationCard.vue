@@ -26,6 +26,7 @@
           
           <div v-if="isMe" class="absolute top-2 right-2 z-10">
             <button 
+              aria-label="Voir les paramètres du message" 
               @click.stop="handleDropdownClick" 
               class="p-1 opacity-100 lg:opacity-0 group-hover:opacity-100 text-gray-600 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-black/5 dark:hover:bg-white/5 rounded-lg transition-all"
             >
@@ -37,12 +38,16 @@
             <div v-if="isDropdownOpen" 
                 v-click-outside="() => $emit('close-dropdown')"
                 class="absolute right-0 mt-1 w-40 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl shadow-xl z-50 overflow-hidden py-1">
-              <button @click="handleAction('edit')" class="w-full flex items-center gap-3 px-4 py-2 text-sm text-gray-600 dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-colors">
+              <button 
+                aria-label="Modifier le message"
+               @click="handleAction('edit')" class="w-full flex items-center gap-3 px-4 py-2 text-sm text-gray-600 dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-colors">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
                 Modifier
               </button>
               <div class="h-px bg-gray-100 dark:bg-gray-700 my-1"></div>
-              <button @click="handleAction('delete')" class="w-full flex items-center gap-3 px-4 py-2 text-sm text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors font-semibold">
+              <button 
+                aria-label="Supprimer le message"
+                @click="handleAction('delete')" class="w-full flex items-center gap-3 px-4 py-2 text-sm text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors font-semibold">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
                 Supprimer
               </button>
@@ -78,7 +83,7 @@
         <div class="flex items-center gap-3 mt-1.5" :class="reactions ? 'justify-between flex-row-reverse' : 'justify-end flex-row'">
             <div class="flex items-center gap-1 px-1 opacity-40 group-hover:opacity-100 transition-opacity">
 
-              <span class="text-[9px] font-black text-gray-500 dark:text-gray-400 uppercase">
+              <span class="text-[9px] font-black text-gray-700 dark:text-gray-400 uppercase">
                 {{ formatTime(pub.createdAt) }}
               </span>
               
@@ -107,6 +112,7 @@
 
               <div class="relative">
                 <button 
+                  aria-label="Ajouter une réaction" 
                   @click.stop="showEmojiPicker = !showEmojiPicker" 
                   class="p-1.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500 hover:text-orange-500 transition-all"
                 >
@@ -122,6 +128,7 @@
                   :class="isMe ? 'right-0' : 'left-0'"
                 >
                   <button 
+                    aria-label="Choisir une réaction" 
                     v-for="emoji in popularEmojis" 
                     :key="emoji" 
                     @click.stop="handleToggleReaction(emoji)"

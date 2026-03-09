@@ -29,7 +29,7 @@
                 </p>
 
                 <div class="flex flex-col gap-3">
-                    <button 
+                    <button aria-label="Confirmer l'action" 
                         @click="$emit('confirm')" 
                         :class="[
                         'w-full py-4 text-white font-black rounded-2xl shadow-lg transition-all active:scale-95',
@@ -39,7 +39,7 @@
                         {{ confirmLabel }}
                     </button>
                 
-                    <button 
+                    <button aria-label="Annuler l'action" 
                         @click="$emit('update:modelValue', false)" 
                         class="w-full py-4 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 font-bold rounded-2xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-all"
                     >

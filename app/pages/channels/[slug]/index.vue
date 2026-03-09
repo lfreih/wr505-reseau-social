@@ -3,6 +3,7 @@
     <NuxtLayout name="action" :title="channel?.name">
         <template #actions>
             <button 
+                aria-label="Accéder aux paramètres" 
                 v-if="channel"
                 @click="openSettings" 
                 class="p-2 hover:bg-black/5 dark:hover:bg-white/10 rounded-xl transition-all text-gray-600 dark:text-gray-300"
@@ -53,13 +54,19 @@
                 <div v-if="editingPub" 
                     class="max-w-3xl mx-auto mb-2 flex items-center justify-between px-4 py-2 bg-orange-50 dark:bg-orange-900/20 rounded-xl border border-orange-100 dark:border-orange-800">
                     <p class="text-xs font-bold text-orange-600">Modification du message...</p>
-                    <button @click="cancelEdit" class="text-xs font-black uppercase text-gray-400 hover:text-red-500 transition-colors">Annuler</button>
+                    <button 
+                        aria-label="Annuler l'édition" 
+                        @click="cancelEdit" class="text-xs font-black uppercase text-gray-400 hover:text-red-500 transition-colors">Annuler</button>
                 </div>
 
                 <div v-if="imagePreview" class="max-w-3xl mx-auto mb-3 relative inline-block">
                     <img :src="imagePreview" class="h-32 w-auto rounded-2xl border-2 border-orange-100 object-cover shadow-sm" />
-                    <button @click="removeMedia" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 shadow-lg hover:bg-red-600">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                    <button 
+                        aria-label="Supprimer le media" 
+                        @click="removeMedia" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 shadow-lg hover:bg-red-600">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                            <path d="M18 6 6 18M6 6l12 12"/>
+                        </svg>
                     </button>
                 </div>
     
@@ -73,12 +80,14 @@
                         class="flex-1 bg-transparent border-none outline-none focus:ring-0 text-gray-900 dark:text-white text-sm py-2"
                     />
 
-                    <button type="button" @click="fileInput.click()" class="text-gray-400 hover:text-orange-500 transition-colors">
+                    <button 
+                        aria-label="Ajouter une image" type="button" 
+                        @click="fileInput.click()" class="text-gray-400 hover:text-orange-500 transition-colors">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.51a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
                     </button>
                     <input type="file" ref="fileInput" class="hidden" accept="image/*" @change="onFileChange" />
 
-                    <button :disabled="!canSend"
+                    <button aria-label="Envoyer le message" :disabled="!canSend"
                         :class="[
                             'p-2.5 rounded-xl transition-all duration-300 shadow-md',
                             canSend 

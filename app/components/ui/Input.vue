@@ -50,7 +50,7 @@
         :required="required"
       />
       
-      <button v-if="type === 'password'"
+      <button aria-label="Voir le mot de passe" v-if="type === 'password'"
         type="button"
         @click="toggleVisibility"
         class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-orange-500 transition-colors"

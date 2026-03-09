@@ -1,18 +1,5 @@
-<!-- <template>
-    <button
-        :type="type"
-        class="w-full flex justify-center py-3.5 px-4 rounded-xl shadow-lg shadow-orange-500/20 
-               text-base font-bold text-white bg-orange-600 
-               hover:bg-orange-700 hover:shadow-orange-500/40 
-               focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 
-               dark:focus:ring-offset-gray-900
-               disabled:opacity-50 active:scale-[0.98] transition-all cursor-pointer"
-    >
-        <slot />
-    </button>
-</template> -->
 <template>
-  <button
+  <button aria-label="Soumettre le formulaire" 
     :type="type"
     :disabled="loading"
     class="group relative w-full flex justify-center py-4 px-4 rounded-2xl 

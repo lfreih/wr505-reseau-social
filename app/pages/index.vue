@@ -9,7 +9,7 @@
             <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Échangez avec votre communauté</p>
         </div>
 
-        <NuxtLink to="/channels/create" class="fixed bottom-10 right-10 z-50 group">
+        <NuxtLink aria-label="Créer un nouveau groupe" to="/channels/create" class="fixed bottom-10 right-10 z-50 group">
             <div class="w-14 h-14 flex items-center justify-center rounded-2xl 
                         bg-gradient-to-br from-orange-500 to-orange-600 
                         shadow-[0_15px_30px_-5px_rgba(249,115,22,0.4)] 

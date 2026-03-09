@@ -43,13 +43,13 @@
             <section class="mt-12 pt-8 border-t border-gray-100 dark:border-gray-800">
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 rounded-3xl bg-gray-50/50 dark:bg-gray-900/30">
                     <div class="text-center sm:text-left">
-                        <h3 class="text-sm font-black text-gray-900 dark:text-white uppercase tracking-wider">
+                        <p class="text-sm font-black text-gray-900 dark:text-white uppercase tracking-wider">
                             Supprimer le groupe
-                        </h3>
+                        </p>
                         <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Action irréversible et définitive.</p>
                     </div>
                     
-                    <button 
+                    <button aria-label="Supprimer le groupe" 
                         @click="showDeleteModal = true" 
                         class="px-6 py-2.5 text-xs font-black text-red-500 hover:text-white border border-red-200 dark:border-red-900/50 hover:bg-red-500 rounded-xl transition-all active:scale-95"
                     >

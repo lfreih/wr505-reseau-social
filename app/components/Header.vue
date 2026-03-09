@@ -3,7 +3,7 @@
     <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between relative">
       
       <div class="z-10 flex items-center gap-4">
-        <button 
+        <button aria-label="Retourner en arrière" 
           v-if="showBack" 
           @click="router.back()" 
           class="p-2 -ml-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors"
@@ -13,7 +13,7 @@
           </svg>
         </button>
 
-        <NuxtLink v-else to="/" class="group flex items-center gap-2">
+        <NuxtLink aria-label="Retourner à l'accueil" v-else to="/" class="group flex items-center gap-2">
           <span class="font-black text-2xl tracking-tighter text-orange-600 transition-transform group-hover:scale-105">
             {{ appConfig.name }}
           </span>
@@ -31,7 +31,7 @@
         
         <template v-if="!$slots.actions">
           <div v-if="authStore.isAuthenticated" class="flex items-center">
-            <NuxtLink 
+            <NuxtLink aria-label="Accéder à mon profile" 
               to="/profile" 
               class="flex items-center gap-3 p-1.5 rounded-xl border border-transparent hover:border-gray-200 dark:hover:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-900 transition-all"
             >
@@ -47,14 +47,14 @@
           </div>
 
           <div v-else class="flex items-center gap-1">
-            <NuxtLink 
+            <NuxtLink aria-label="Accéder à la page de connexion" 
                 to="/login" 
                 class="px-4 py-2 text-sm font-semibold text-gray-600 dark:text-gray-400 hover:text-orange-600 dark:hover:text-orange-500 transition-colors"
             >
                 Connexion
             </NuxtLink>
             
-            <NuxtLink 
+            <NuxtLink aria-label="Accéder à la page d'inscription" 
                 to="/register" 
                 class="px-4 py-1.5 text-sm font-bold text-white 
                     bg-gradient-to-br from-orange-500 to-orange-600 

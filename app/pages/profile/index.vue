@@ -2,7 +2,7 @@
   <div class="max-w-md mx-auto w-full px-8 py-8 space-y-6 transition-colors duration-300">
     
     <div class="relative group">
-      <NuxtLink to="/profile/edit" 
+      <NuxtLink aria-label="Mettre à jour les informations" to="/profile/edit" 
         class="absolute top-4 right-4 z-10 p-2 hover:scale-110 transition-all active:scale-95 text-gray-500 hover:text-orange-600">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
       </NuxtLink>
@@ -49,7 +49,7 @@
           <span class="font-semibold text-gray-700 dark:text-gray-200 text-sm">Apparence</span>
         </div>
 
-        <button @click="toggleTheme"
+        <button aria-label="Changer l'apparence du site" @click="toggleTheme"
           class="relative w-14 h-8 flex items-center rounded-full p-1 transition-all duration-500 shadow-inner"
           :class="isDark ? 'bg-slate-800' : 'bg-orange-500'">
           <div class="bg-white w-6 h-6 rounded-full shadow-lg transform transition-transform duration-300 flex items-center justify-center"
@@ -82,7 +82,7 @@
     </div>
 
     <div class="pt-6">
-      <button @click="authStore.logout()" 
+      <button aria-label="Se déconnecter" @click="authStore.logout()" 
         class="w-full h-14 px-6 flex items-center justify-center gap-3 bg-red-50 dark:bg-red-950/20 hover:bg-red-500 hover:text-white text-red-600 rounded-2xl font-bold text-sm uppercase tracking-widest transition-all active:scale-[0.98] border border-red-100 dark:border-red-900/30">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>

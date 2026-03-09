@@ -22,7 +22,7 @@
                    placeholder:text-gray-400 dark:placeholder:text-gray-500 shadow-sm"
         />
 
-        <button
+        <button aria-label="Rechercher" 
             v-if="modelValue"
             @click="$emit('update:modelValue', '')"
             class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-orange-500 active:scale-90 transition-all"
