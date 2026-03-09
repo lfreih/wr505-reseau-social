@@ -9,5 +9,15 @@
             </div>
         </div>
 
+        <UiToast 
+            v-model="toastStore.show"
+            :message="toastStore.message"
+            :type="toastStore.type"
+        />
+
     </div>
 </template>
+
+<script setup>
+const toastStore = useToastStore()
+</script>
