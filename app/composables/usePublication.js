@@ -3,18 +3,32 @@ export const usePublication = () => {
     const authStore = useAuthStore()
     const baseUrlSlug = `${import.meta.env.VITE_API_URL}/${import.meta.env.VITE_API_SLUG}`
 
+    const getPublicationsByChannel = async (channelId) => {
+        try {
+            const data = await $fetch(`${baseUrlSlug}/publications/channels/${channelId}`, {
+                method: 'GET',
+                headers: { 
+                    Authorization: `Bearer ${authStore.token}`,
+                    Accept: `application/ld+json`
+                }
+            })
+            // console.log('Réponse API :', data.member)
+
+            return data
+        } catch(error) {
+            throw error
+        }
+    }
     
     const createPublication = async (publicationData) => {
         try {
-            console.log(publicationData.value)
-
             const data = await $fetch(`${baseUrlSlug}/publications`, {
                 method: 'POST',
                 body: {
                     channel: publicationData.channelIRI,
                     title: publicationData.title,
                     body: publicationData.body,
-                    // media: publicationData.media,
+                    media: publicationData.media,
                 },
                 headers: {
                     Authorization: `Bearer ${authStore.token}`,
@@ -22,7 +36,7 @@ export const usePublication = () => {
                     Accept: `application/ld+json`
                 }
             })
-            // console.log('Réponse API :', data)
+            // console.log('Réponse Pub API :', data)
 
             return data
         } catch (error) {
@@ -73,6 +87,7 @@ export const usePublication = () => {
     return {
         createPublication,
         updatePublication,
-        deletePublication
+        deletePublication,
+        getPublicationsByChannel,
     }
 }

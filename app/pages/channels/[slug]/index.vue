@@ -55,6 +55,13 @@
                     <p class="text-xs font-bold text-orange-600">Modification du message...</p>
                     <button @click="cancelEdit" class="text-xs font-black uppercase text-gray-400 hover:text-red-500 transition-colors">Annuler</button>
                 </div>
+
+                <div v-if="imagePreview" class="max-w-3xl mx-auto mb-3 relative inline-block">
+                    <img :src="imagePreview" class="h-32 w-auto rounded-2xl border-2 border-orange-100 object-cover shadow-sm" />
+                    <button @click="removeMedia" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 shadow-lg hover:bg-red-600">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                    </button>
+                </div>
     
                 <form @submit.prevent="editingPub ? handleUpdate() : sendMessage()" 
                     class="max-w-3xl mx-auto flex items-center gap-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-1.5 pl-4 focus-within:border-orange-400 transition-all">
@@ -65,6 +72,12 @@
                         placeholder="Écrire un message..." 
                         class="flex-1 bg-transparent border-none outline-none focus:ring-0 text-gray-900 dark:text-white text-sm py-2"
                     />
+
+                    <button type="button" @click="fileInput.click()" class="text-gray-400 hover:text-orange-500 transition-colors">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.51a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                    </button>
+                    <input type="file" ref="fileInput" class="hidden" accept="image/*" @change="onFileChange" />
+
                     <button :disabled="!canSend"
                         :class="[
                             'p-2.5 rounded-xl transition-all duration-300 shadow-md',
@@ -102,10 +115,11 @@ definePageMeta({
 
 const route = useRoute()
 const { getChannelBySlug } = useChannel()
-const { createPublication, updatePublication, deletePublication } = usePublication()
+const { createPublication, updatePublication, deletePublication, getPublicationsByChannel } = usePublication()
 
 const toast = useToastStore()
 const authStore = useAuthStore()
+const { createMedia } = useMedia()
 
 const channel = ref(null)
 const publications = ref([])
@@ -113,7 +127,6 @@ const loading = ref(false)
 
 const messageText = ref('')
 const messageInput = ref(null)
-const selectedImage = ref(null)
 
 const scrollContainer = ref(null)
 
@@ -123,6 +136,10 @@ const activeDropdownId = ref(null)
 const showDeletePubModal = ref(false)
 const pubToDelete = ref(null)
 
+const fileInput = ref(null)
+const selectedFile = ref(null)
+const imagePreview = ref(null)
+
 const openSettings = () => {
     // On utilise le slug actuel pour aller à la page de réglages
     navigateTo(`/channels/${route.params.slug}/settings`)
@@ -130,7 +147,7 @@ const openSettings = () => {
 
 const canSend = computed(() => {
     const hasText = messageText.value && messageText.value.trim().length > 0
-    const hasImage = selectedImage.value !== null
+    const hasImage = selectedFile.value !== null
     return hasText || hasImage
 })
 
@@ -162,16 +179,34 @@ const confirmDeletePub = (pub) => {
     showDeletePubModal.value = true
 }
 
+
+const onFileChange = (e) => {
+    const file = e.target.files[0]
+    if (!file) return
+
+    selectedFile.value = file
+    // Créer une URL temporaire pour l'aperçu visuel
+    imagePreview.value = URL.createObjectURL(file)
+}
+
+const removeMedia = () => {
+    selectedFile.value = null
+    imagePreview.value = null
+    if (fileInput.value) fileInput.value.value = ''
+}
+
+
 onMounted(async () => {
-     try {        
-        const data = await getChannelBySlug(route.params.slug)
-        channel.value = data
-        publications.value = data.publications
+     try {
+        // Get channel
+        const channelData = await getChannelBySlug(route.params.slug)
+        channel.value = channelData
+        route.meta.title = channelData.name // Mise à jour du titre du Header dynamiquement
 
-        // console.log(publications.value)
+        // Get publications
+        const pubData = await getPublicationsByChannel(channelData.id)
+        publications.value = pubData.member
 
-        // Mise à jour du titre du Header dynamiquement
-        route.meta.title = data.name 
     } catch (error) {        
         toast.trigger(error.message || "Erreur lors du chargement du groupe", "error")
     }
@@ -200,14 +235,23 @@ const cancelEdit = () => {
 
 async function sendMessage() {
     if (!canSend.value) return
-
     loading.value = true
+
     try {
+        let uploadedMediaIris = []
+
+        // Si un fichier est sélectionné, on l'upload en le liant à la pub
+        if (selectedFile.value) {
+            const mediaResponse = await createMedia(selectedFile.value)
+            
+            uploadedMediaIris.push(mediaResponse['@id'])
+        }
+
         const newPub = await createPublication({
             title: '',
             channelIRI: channel.value['@id'],
-            body: messageText.value,
-            // media: media,
+            body: messageText.value ?? '',
+            media: uploadedMediaIris,
         })
 
         // Ajouter la nouvelle publication à la liste locale
@@ -215,6 +259,7 @@ async function sendMessage() {
 
         // Reset du champ
         messageText.value = ''
+        removeMedia()
     } catch (error) {
         toast.trigger(error.message || "Erreur lors de l'envoi d'un message", "error")
     } 
@@ -230,7 +275,6 @@ async function handleUpdate() {
     try {
 
         const pubId = getResourceId(editingPub.value['@id'])
-        console.log(pubId)
 
         const updated = await updatePublication({
             body: messageText.value,

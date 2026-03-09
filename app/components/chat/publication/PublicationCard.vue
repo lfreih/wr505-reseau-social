@@ -63,6 +63,16 @@
               {{ pub.body }}
             </p>
           </div>
+
+          <div v-if="pub.media && pub.media.length > 0" class="mb-2 overflow-hidden rounded-xl">
+              <img 
+                  v-for="item in pub.media" 
+                  :key="item['@id']"
+                  :src="`${urlImages}/${item.path}`" 
+                  class="max-w-full h-auto object-cover hover:scale-105 transition-transform cursor-pointer"
+                  alt="Image jointe"
+              />
+          </div>
         </div>
 
         <div class="flex items-center gap-3 mt-1.5" :class="reactions ? 'justify-between flex-row-reverse' : 'justify-end flex-row'">
@@ -144,6 +154,9 @@ const emit = defineEmits([
   'edit-pub', 
   'delete-pub'
 ])
+
+
+const urlImages = `${import.meta.env.VITE_URL_IMG}/${import.meta.env.VITE_API_SLUG}`
 
 const toast = useToastStore()
 const userStore = useUserStore()
