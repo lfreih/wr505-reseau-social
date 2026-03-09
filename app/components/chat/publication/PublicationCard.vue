@@ -164,7 +164,7 @@ const authStore = useAuthStore()
 const authorData = ref(null)
 
 const { getReactionsByPublication, createReaction, deleteReaction } = useReaction()
-const reactions = ref([])
+const reactions = ref(props.pub.reactions || [])
 
 const showEmojiPicker = ref(false) // Pour gérer l'affichage du menu emoji
 const popularEmojis = ['❤️', '👍', '🔥', '😂', '😮']
@@ -262,18 +262,10 @@ const handleToggleReaction = async (emoji) => {
     }
 }
 
-const fetchReactions = async () => {
-    const pubId = getResourceId(props.pub['@id'])
-    reactions.value = await getReactionsByPublication(pubId)
-}
-
-
 onMounted(async () => {
     if (!props.isMe && props.pub.author) {
         // Le store s'occupe de tout : cache ou API.
         authorData.value = await userStore.fetchUser(props.pub.author)
     }
-
-    fetchReactions()
 })
 </script>
