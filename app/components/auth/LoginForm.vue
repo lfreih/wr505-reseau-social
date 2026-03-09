@@ -45,7 +45,7 @@ async function handleLogin() {
         toast.trigger("Bienvenue sur SYNK")
         navigateTo('/') // Redirection
     } catch (error) {
-        toast.trigger(error.data.message || "Erreur de connexion", "error")
+        toast.trigger(error?.data?.message || "Erreur de connexion", "error")
     } finally {
         loading.value = false
     }
