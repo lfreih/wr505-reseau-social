@@ -7,7 +7,8 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "test": "vitest"
   },
   "dependencies": {
     "@pinia/nuxt": "^0.11.3",
@@ -18,10 +19,16 @@
     "vue-router": "^4.5.1"
   },
   "devDependencies": {
-    "@nuxtjs/color-mode": "^4.0.0"
+    "@nuxt/test-utils": "^4.0.0",
+    "@nuxtjs/color-mode": "^4.0.0",
+    "@pinia/testing": "^1.0.3",
+    "@vue/test-utils": "^2.4.6",
+    "happy-dom": "^20.8.3",
+    "vitest": "^4.0.18"
   },
   "overrides": {
     "minimatch": "^10.2.1",
-    "glob": "^11.0.0"
+    "glob": "^11.0.0",
+    "serialize-javascript": "^7.0.3"
   }
 }
