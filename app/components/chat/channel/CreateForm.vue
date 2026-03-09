@@ -33,12 +33,14 @@
 
 <script setup>
 const { createChannel } = useChannel()
+const toast = useToastStore()
+
 const name = ref('')
 const description = ref('')
 const loading = ref(false)
 
 const handleCreate = async () => {
-    if (!name.value) return alert("Le nom est obligatoire")
+    if (!name.value) return toast.trigger("Le nom est obligatoire", "error")
     
     loading.value = true
     try {
@@ -47,15 +49,15 @@ const handleCreate = async () => {
             description: description.value.trim() || '',
         })
         
+        toast.trigger("Nouveau groupe créé avec succès !")
         // Redirection vers le nouveau salon créé
         navigateTo(`/channels/${newChannel.slug}`, {
             replace: true
         })
     } catch (error) {
-        alert("Erreur lors de la création : " + (error.data?.detail || "Une erreur est survenue"))
+        toast.trigger(error.data?.detail || "Erreur lors de la création", "error")
     } finally {
         loading.value = false
     }
 }
-
 </script>

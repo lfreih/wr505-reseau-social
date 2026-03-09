@@ -65,8 +65,7 @@ onMounted(async () => {
         const data = await getChannels()
         allChannels.value = data.member
     } catch (error) {
-        // console.log({error})
-        alert("Erreur de channels : " + error.stack)
+        toast.trigger(error.stack || "Erreur de channels", "error")
     } finally {
         loading.value = false
     }

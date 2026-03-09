@@ -47,13 +47,12 @@
 
 <script setup>
 const { updateProfile } = useProfile()
-
+const toast = useToastStore()
 const authStore = useAuthStore()
 
 const username = ref(authStore.user?.username)
 const email = ref(authStore.user?.email)
 
-console.log(authStore.user)
 const oldPassword = ref('')
 const newPassword = ref('')
 const confirmNewPassword = ref('')
@@ -62,20 +61,17 @@ const loading = ref(false)
 async function handleUpdate() {
     loading.value = true
     try {
-        // console.log(username.value, email.value)
-
         await updateProfile({
             displayName: username.value,
             email: email.value
         })
 
+        toast.trigger("Mot de passe modifié avec succès !")
         navigateTo('/profile') // Redirection
     } catch (error) {
-        // console.log({error})
-        alert("Erreur d'édition : " + error.data.detail)
+        toast.trigger(error.data.detail || "Erreur d'édition", "error")
     } finally {
         loading.value = false
     }
 }
-
 </script>

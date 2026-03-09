@@ -26,6 +26,7 @@
 
 <script setup>
 const { login } = useAuth()
+const toast = useToastStore()
 
 const email = ref('')
 const password = ref('')
@@ -41,9 +42,10 @@ async function handleLogin() {
             password: password.value
         })
 
+        toast.trigger("Bienvenue sur SYNK")
         navigateTo('/') // Redirection
     } catch (error) {
-        alert("Erreur de connexion : " + error.data.message)
+        toast.trigger(error.data.message || "Erreur de connexion", "error")
     } finally {
         loading.value = false
     }

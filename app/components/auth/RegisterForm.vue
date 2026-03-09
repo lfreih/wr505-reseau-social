@@ -35,6 +35,7 @@
 
 <script setup>
 const { register } = useAuth()
+const toast = useToastStore()
 
 const displayName = ref('')
 const email = ref('')
@@ -52,13 +53,10 @@ async function handleRegister() {
             password: password.value
         })
 
+        toast.trigger("Utilisateur créé avec succès !")
         navigateTo('/login') // Redirection
     } catch (error) {
-        // console.error({error})
-
-        // Gestion d'erreur uniforme
-        const message = error.data?.error || "Une erreur est survenue"
-        alert("Erreur d'inscription : " + message)
+        toast.trigger(error.data?.error || "Erreur d'inscription", "error")
     } finally {
         loading.value = false
     }
