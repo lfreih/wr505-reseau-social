@@ -63,10 +63,12 @@
               :class="isMe ? ' pr-8' : ''">
               {{ pub.title }}
             </h3>
-            
-            <p class="text-sm leading-relaxed whitespace-pre-line" :class="isMe ? ' pr-8 text-gray-800' : 'text-gray-600 dark:text-gray-400'">
-              {{ pub.body }}
-            </p>
+
+            <p 
+              class="text-sm leading-relaxed whitespace-pre-line" 
+              :class="isMe ? ' pr-8 text-gray-800' : 'text-gray-600 dark:text-gray-400'"
+              v-html="highlightText(pub.body, searchQuery)"
+          ></p>
           </div>
 
           <div v-if="pub.media && pub.media.length > 0" class="mb-2 overflow-hidden rounded-xl">
@@ -150,6 +152,7 @@
 <script setup>
 const props = defineProps({
   pub: { type: Object, required: true },
+  searchQuery: { type: String, default: '' },
   showDayDivider: { type: Boolean, default: false }, // À gérer dans la boucle parente
   isMe: { type: Boolean, default: false }, // Déterminé par l'ID utilisateur
   isDropdownOpen: { type: Boolean, default: false } // Reçu du parent
@@ -264,9 +267,20 @@ const handleToggleReaction = async (emoji) => {
             reactions.value.push(newReaction)
         }
     } catch (error) {
-        console.error(error)
+        // console.error(error)
         toast.trigger(error.message || "Action impossible", "error")
     }
+}
+
+const highlightText = (text, query) => {
+    if (!query || !text) return text
+    
+    // Protection contre les caractères spéciaux regex
+    const escapeRegExp = (string) => string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const regex = new RegExp(`(${escapeRegExp(query)})`, 'gi')
+    
+    // On remplace le mot par lui même entouré d'une balise mark
+    return text.replace(regex, '<mark class="bg-orange-200 dark:bg-orange-500/40 text-current rounded-sm px-0.5">$1</mark>')
 }
 
 onMounted(async () => {
