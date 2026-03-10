@@ -46,7 +46,7 @@ export const usePublication = () => {
 
     const updatePublication = async (publicationData) => {
         try {
-            console.log(publicationData)
+            // console.log(publicationData)
 
             const data = await $fetch(`${baseUrlSlug}/publications/${publicationData.id}`, {
                 method: 'PATCH',

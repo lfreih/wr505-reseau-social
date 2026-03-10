@@ -4,7 +4,7 @@ export const useMedia = () => {
     const baseUrlSlug = `${import.meta.env.VITE_API_URL}/${import.meta.env.VITE_API_SLUG}`
 
     const createMedia = async (file) => {
-        console.log(file)
+        // console.log(file)
 
         const formData = new FormData()
         formData.append('file', file)
@@ -19,7 +19,7 @@ export const useMedia = () => {
                     Accept: `application/ld+json`
                 }
             })
-            console.log('Réponse Media API :', data)
+            // console.log('Réponse Media API :', data)
 
             return data
         } catch (error) {
@@ -29,6 +29,5 @@ export const useMedia = () => {
 
     return {
         createMedia,
-
     }
 }
