@@ -1,5 +1,46 @@
 <template>
   <div class="flex flex-col w-full mb-5 px-2">
+    <Teleport to="body">
+      <transition
+        enter-active-class="transition duration-300 ease-out"
+        enter-from-class="opacity-0 scale-95"
+        enter-to-class="opacity-100 scale-100"
+        leave-active-class="transition duration-200 ease-in"
+        leave-from-class="opacity-100 scale-100"
+        leave-to-class="opacity-0 scale-95"
+      >
+        <div 
+          v-if="selectedFullImage" 
+          class="fixed inset-0 z-[999] flex items-center justify-center bg-black/65 backdrop-blur-sm p-4 md:p-10"
+          @click="closeImage"
+        >
+          <button 
+            @click="closeImage" 
+            class="absolute top-6 right-6 text-white/70 hover:text-white transition-colors"
+          >
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+
+          <img 
+            :src="selectedFullImage" 
+            class="max-w-full max-h-full object-contain shadow-2xl rounded-sm"
+            @click.stop 
+          />
+
+          <div v-if="pub.body" 
+            class="absolute bottom-0 left-0 right-0 w-full p-12 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none"
+            @click.stop>
+            <div class="w-8 h-1 bg-orange-500 mx-auto mb-3 rounded-full opacity-80"></div>
+            <p class="text-white md:text-lg max-w-2xl mx-auto text-center leading-relaxed font-medium drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+                {{ pub.body }}
+            </p>
+          </div>
+        </div>
+      </transition>
+    </Teleport>
+    
     <div v-if="showDayDivider" class="flex items-center my-6">
       <div class="flex-1 h-px bg-gray-200 dark:bg-gray-800"></div>
       <span class="px-4 text-[10px] font-black uppercase tracking-widest text-gray-400">
@@ -8,14 +49,11 @@
       <div class="flex-1 h-px bg-gray-200 dark:bg-gray-800"></div>
     </div>
 
-    
     <div :class="['flex gap-3 max-w-[80%] sm:max-w-[80%]', isMe ? 'flex-row-reverse self-end' : 'flex-row self-start']">
-      
 
       <UiAvatar v-if="!isMe" :username="authorData?.displayName" size="sm" />
 
       <div :class="['flex flex-col', isMe ? 'self-end' : 'self-start']">
-        
         <div :class="[
           'group relative p-4 shadow-sm border transition-all duration-200 w-full',
           isDropdownOpen ? 'z-40' : 'z-10',
@@ -64,22 +102,24 @@
               {{ pub.title }}
             </h3>
 
-            <p 
-              class="text-sm leading-relaxed whitespace-pre-line" 
-              :class="isMe ? ' pr-8 text-gray-800' : 'text-gray-600 dark:text-gray-400'"
-              v-html="highlightText(pub.body, searchQuery)"
-          ></p>
-          </div>
-
-          <div v-if="pub.media && pub.media.length > 0" class="mb-2 overflow-hidden rounded-xl">
+            <div v-if="pub.media && pub.media.length > 0" class="mb-2 overflow-hidden rounded-xl">
               <img 
                   v-for="item in pub.media" 
                   :key="item['@id']"
                   :src="`${urlImages}/${item.path}`" 
-                  class="max-w-full h-auto object-cover hover:scale-105 transition-transform cursor-pointer"
-                  alt="Image jointe"
+                  @click="openImage(item.path)" 
+                  class="flex-1 min-w-[120px] max-h-[300px] object-cover hover:brightness-96 transition-all cursor-pointer rounded-lg border border-black/5"
+                  alt="Image jointe" 
               />
+            </div>
+
+            <p v-if="pub.body" 
+              class="text-sm leading-relaxed whitespace-pre-line" 
+              :class="isMe ? ' pr-8 text-gray-800' : 'text-gray-600 dark:text-gray-400'"
+              v-html="highlightText(pub.body, searchQuery)"
+            ></p>
           </div>
+
         </div>
 
         <div class="flex items-center gap-3 mt-1.5" :class="reactions ? 'justify-between flex-row-reverse' : 'justify-end flex-row'">
@@ -178,6 +218,8 @@ const reactions = ref(props.pub.reactions || [])
 
 const showEmojiPicker = ref(false) // Pour gérer l'affichage du menu emoji
 const popularEmojis = ['❤️', '👍', '🔥', '😂', '😮']
+
+const selectedFullImage = ref(null)
 
 
 // Format pour le séparateur Discord
@@ -281,6 +323,17 @@ const highlightText = (text, query) => {
     
     // On remplace le mot par lui même entouré d'une balise mark
     return text.replace(regex, '<mark class="bg-orange-200 dark:bg-orange-500/40 text-current rounded-sm px-0.5">$1</mark>')
+}
+
+const openImage = (path) => {
+  selectedFullImage.value = `${urlImages}/${path}`
+  // Optionnel : Bloquer le scroll du corps de la page
+  document.body.style.overflow = 'hidden'
+}
+
+const closeImage = () => {
+  selectedFullImage.value = null
+  document.body.style.overflow = 'auto'
 }
 
 onMounted(async () => {
