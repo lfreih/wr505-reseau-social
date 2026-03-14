@@ -61,16 +61,33 @@ const loading = ref(true)
 
 // Liste filtrée qui sera envoyée à l'enfant
 const filteredChannels = computed(() => {
+    let list = [...allChannels.value]
+
+    // 1. Filtrage
     const query = searchQuery.value.trim().toLowerCase()
-    
-    // Condition : On ne filtre que si on a au moins 3 caractères
-    if (query.length < 3) {
-        return allChannels.value
+    if (query.length >= 3) {
+        list = list.filter(c => c.name.toLowerCase().includes(query))
     }
-    
-    return allChannels.value.filter(c => 
-        c.name.toLowerCase().includes(query)
-    )
+
+    // 2. TRI ROBUSTE
+    return list.sort((a, b) => {
+        const getTimestamp = (channel) => {
+            // On cherche le message le plus récent (on trie les pubs au cas où l'API est désordonnée)
+            let lastMessageTime = 0
+            if (channel.publications && channel.publications.length > 0) {
+                // On récupère le timestamp le plus élevé parmi les publications
+                lastMessageTime = Math.max(...channel.publications.map(p => new Date(p.createdAt).getTime()))
+            }
+
+            // Date de création du channel (on vérifie si elle existe, sinon 0)
+            const creationTime = channel.createdAt ? new Date(channel.createdAt).getTime() : 0
+
+            // On retourne le plus récent des deux
+            return Math.max(lastMessageTime, creationTime)
+        }
+
+        return getTimestamp(b) - getTimestamp(a)
+    })
 })
 
 onMounted(async () => {

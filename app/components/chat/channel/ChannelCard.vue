@@ -19,7 +19,7 @@
                         {{ channel.name }}
                     </span>
                     <span v-if="lastPublication" class="text-[10px] font-black uppercase text-gray-400 shrink-0">
-                        {{ formatTime(lastPublication.createdAt) }}
+                        {{ lastPublication ? formatTime(lastPublication.createdAt) : formatTime(channel.createdAt) }}
                     </span>
                 </div>
 
@@ -27,7 +27,7 @@
                     {{ lastPublication.body }}
                 </p>
                 <p v-else class="text-sm text-gray-400 dark:text-gray-600 italic">
-                    Aucun message pour le moment
+                    Nouveau groupe créé
                 </p>
             </div>
         </div>
