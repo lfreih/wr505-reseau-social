@@ -11,7 +11,7 @@ npm install
 
 ### Configuration
 
-Before running the project, create a .env file in the root directory and add the following variables:
+Before running the project, create a `.env` file in the root directory and add the following variables:
 
 ```bash
 VITE_API_SLUG=api_slug
