@@ -274,11 +274,11 @@ const filteredPublications = computed(() => {
 })
 
 const pageTitle = computed(() => {
-  return channel.value ? `Groupe ${channel.value.name}` : 'Chargement...'
+    return channel.value ? `Groupe ${channel.value.name}` : 'Chargement...'
 })
 
 useHead({
-  title: pageTitle
+    title: pageTitle
 })
 
 
