@@ -1,23 +1,23 @@
-# Nuxt Minimal Starter
+# Synk - Nuxt Messaging App
+Welcome to the Synk documentation. This project is a real-time messaging platform built with Nuxt 4, featuring image lightboxes, message search, and dynamic channel sorting.
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+## Installation
 
-## Setup
-
-Make sure to install dependencies:
+### Install dépendencies 
 
 ```bash
-# npm
 npm install
+```
 
-# pnpm
-pnpm install
+### Configuration
 
-# yarn
-yarn install
+Before running the project, create a .env file in the root directory and add the following variables:
 
-# bun
-bun install
+```bash
+VITE_API_SLUG=api_slug
+VITE_API_URL=api_url
+VITE_URL_IMG=images_url
+VITE_URL=url
 ```
 
 ## Development Server
@@ -25,17 +25,7 @@ bun install
 Start the development server on `http://localhost:3000`:
 
 ```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
 ## Production
@@ -43,33 +33,36 @@ bun run dev
 Build the application for production:
 
 ```bash
-# npm
 npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
 ```
+
+## Preview
 
 Locally preview production build:
 
 ```bash
-# npm
 npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## Testing
+
+This project uses **Cypress** for End-to-End (E2E) testing and **Vitest** for unit and component testing.
+
+### 1. End-to-End Tests (Cypress)
+E2E tests simulate real user journeys : log in and sending messages.
+
+* **Open Cypress UI (Interactive Mode):**
+    ```bash
+    npx cypress open
+    ```
+
+> Ensure your Nuxt application is running (`npm run dev`) before launching Cypress, as the tests rely on the local server URL.
+
+### 2. Unit Tests (Vitest)
+
+Utilisés pour tester le stockage du token dans les cookies.
+
+* **Lancer les tests :**
+    ```bash
+    npm run test
+    ```
