@@ -54,7 +54,7 @@ const emit = defineEmits(['update:modelValue'])
 
 // Auto-fermeture après 3 secondes
 watch(() => props.modelValue, (next) => {
-    if (next && props.type === 'success') {
+    if (next) {
         setTimeout(() => {
             emit('update:modelValue', false)
         }, 5000)
